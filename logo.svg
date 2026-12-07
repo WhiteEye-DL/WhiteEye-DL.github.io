@@ -1,52 +1,262 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
   <defs>
-    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#B9D44A"/>
-      <stop offset="1" stop-color="#7E9E2A"/>
+    <!-- 등: 위쪽은 밝은 연두, 아래로 갈수록 올리브 -->
+    <radialGradient id="g-back" cx="0.62" cy="0.18" r="0.85">
+      <stop offset="0" stop-color="#D3E86A"/>
+      <stop offset="0.45" stop-color="#A9C93C"/>
+      <stop offset="1" stop-color="#6D8C20"/>
+    </radialGradient>
+    <!-- 배: 흰색 → 옆구리 따뜻한 회베이지 -->
+    <linearGradient id="g-belly" x1="0.8" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FBFAF3"/>
+      <stop offset="0.55" stop-color="#EEEBDD"/>
+      <stop offset="1" stop-color="#D6CDB8"/>
     </linearGradient>
-    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F3F1E6"/>
-      <stop offset="1" stop-color="#DCD5C4"/>
+    <!-- 노란 목 -->
+    <linearGradient id="g-throat" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FFE766"/>
+      <stop offset="1" stop-color="#F0BF2B"/>
     </linearGradient>
-    <clipPath id="bodyClip">
-      <path d="M176 92 C178 66 156 50 134 54 C116 57 106 70 100 86 C88 100 70 116 58 134 L28 168 L52 160 L44 176 L76 152 C96 156 122 154 142 142 C164 128 174 112 176 92 Z"/>
+    <!-- 날개 -->
+    <linearGradient id="g-wing" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7C9C27"/>
+      <stop offset="1" stop-color="#4C6716"/>
+    </linearGradient>
+    <!-- 눈동자: 짙은 갈색 홍채 → 검정 -->
+    <radialGradient id="g-iris" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#5A3A22"/>
+      <stop offset="0.55" stop-color="#24160D"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <!-- 흰 눈테: 가장자리로 살짝 회색 -->
+    <radialGradient id="g-ring" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0.6" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4E9DC"/>
+    </radialGradient>
+    <!-- 부리 -->
+    <linearGradient id="g-beak-up" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A5058"/>
+      <stop offset="1" stop-color="#22262B"/>
+    </linearGradient>
+    <linearGradient id="g-ringshade" x1="0.85" y1="0.1" x2="0.15" y2="0.95">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#C8D1BA" stop-opacity="0"/>
+      <stop offset="1" stop-color="#B4BFA4" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="g-lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="0.38" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="f-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <filter id="f-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <clipPath id="c-body">
+      <path d="M177 90 C179 64 157 49 135 53 C117 56 106 69 100 85 C88 99 70 115 58 133 L52 141 C70 151 98 157 124 152 C152 146 175 120 177 90 Z"/>
     </clipPath>
   </defs>
 
-  
+  <!-- 거래 그래프 간선 -->
+  <path d="M36 196 L118 161 L214 182" stroke="#0A0A0A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="44" cy="192.5" r="7" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="4.5"/>
+  <circle cx="201" cy="179" r="9" fill="#FFFFFF" stroke="#E5574B" stroke-width="4.5"/>
+  <circle cx="201" cy="179" r="3.2" fill="#E5574B"/>
 
-  <!-- 거래 그래프 간선 + 노드 (가지 대신) -->
-  <path d="M36 196 L118 160 L214 182" stroke="#0A0A0A" stroke-width="5" stroke-linecap="round" fill="none"/>
-  <circle cx="200" cy="179" r="9" fill="#FFFFFF" stroke="#E5574B" stroke-width="4.5"/>
-  <circle cx="44" cy="192" r="7" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="4.5"/>
+  <!-- 바닥 그림자 -->
+  <ellipse cx="114" cy="163" rx="34" ry="5" fill="#000" opacity="0.18" filter="url(#f-shadow)"/>
 
-  <!-- 다리 -->
-  <path d="M108 146 L104 164 M124 146 L126 162" stroke="#0A0A0A" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- 꼬리 (두 장) -->
+  <path d="M66 134 L30 160 Q34 164 40 163 L74 144 Z" fill="#4C6716"/>
+  <path d="M70 140 L36 172 Q41 175 47 172 L80 148 Z" fill="#5E7D1C"/>
+  <path d="M66 134 L30 160" stroke="#9DBB3A" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
 
-  <!-- 몸 전체 (등 색) -->
-  <g clip-path="url(#bodyClip)">
-    <rect x="0" y="0" width="240" height="240" fill="url(#back)"/>
+  <!-- 몸 -->
+  <g clip-path="url(#c-body)">
+    <rect width="240" height="240" fill="url(#g-back)"/>
     <!-- 배 · 옆구리 -->
-    <path d="M182 96 C178 132 150 150 112 156 C92 158 80 154 70 150 C96 136 128 128 150 112 C162 104 170 100 182 96 Z" fill="url(#belly)"/>
+    <path d="M184 92 C180 130 152 152 112 157 C90 159 76 154 66 149 C94 137 128 128 151 111 C164 102 172 98 184 92 Z" fill="url(#g-belly)"/>
+    <!-- 옆구리 음영 -->
+    <path d="M70 148 C96 140 118 134 136 124 C126 140 104 150 80 152 Z" fill="#C7BB9F" opacity="0.55"/>
     <!-- 노란 목 · 가슴 -->
-    <path d="M177 82 C179 100 170 114 152 120 C140 124 130 122 124 118 C138 112 150 104 158 92 Z" fill="#F4D338"/>
+    <path d="M178 80 C180 99 171 113 154 119 C142 123 131 122 124 118 C139 112 151 103 159 90 C164 84 171 80 178 80 Z" fill="url(#g-throat)"/>
+    <!-- 머리 광택 -->
+    <ellipse cx="140" cy="60" rx="22" ry="8" fill="#FFFFFF" opacity="0.28" filter="url(#f-soft)" transform="rotate(-12 140 60)"/>
     <!-- 날개 -->
-    <path d="M150 96 C128 92 104 100 86 116 C74 126 64 138 56 150 C82 146 110 140 130 128 C144 120 152 108 150 96 Z" fill="#5F7E1F"/>
-    <path d="M138 108 C118 112 98 124 80 140 M128 118 C112 124 96 134 84 144" stroke="#4A6418" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <!-- 날개 끝 밝은 테 -->
-    <path d="M150 96 C140 94 128 95 116 99" stroke="#A9C93A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M151 95 C129 90 104 99 86 115 C73 126 63 138 55 150 C82 146 110 140 131 128 C145 120 153 108 151 95 Z" fill="url(#g-wing)"/>
+    <!-- 날개 덮깃 줄 -->
+    <path d="M148 99 C132 97 116 102 103 111" stroke="#A9C93A" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9"/>
+    <!-- 첫째날개깃 (끝이 밝은 테) -->
+    <path d="M139 110 C119 114 99 125 80 141" stroke="#3C5412" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M131 119 C114 125 98 134 84 145" stroke="#3C5412" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M140 108 C120 112 100 123 81 139" stroke="#B8D35A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path d="M132 117 C115 123 99 132 85 143" stroke="#B8D35A" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.6"/>
   </g>
 
-  <!-- 꼬리 -->
-  <path d="M60 140 L26 168 L50 160 L42 176 L72 152 Z" fill="#4F6B19"/>
+  <!-- 발 (간선을 감싸 쥠) -->
+  <g stroke="#55606B" stroke-width="3.6" stroke-linecap="round" fill="none">
+    <path d="M106 150 L103 163"/>
+    <path d="M103 163 Q97 163 94 167 M103 163 Q108 166 109 170"/>
+    <path d="M124 149 L126 159"/>
+    <path d="M126 159 Q120 160 118 164 M126 159 Q131 161 133 165"/>
+  </g>
 
-  <!-- 부리 (가늘고 뾰족) -->
-  <path d="M172 76 C184 76 196 78 206 82 C196 84 184 86 174 86 Z" fill="#2F353C"/>
-  <!-- 눈선 -->
-  <path d="M172 79 L165 77.5" stroke="#3E4A2A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- 부리: 위 · 아래 -->
+  <path d="M171 77.5 C183 76.5 196 78.5 207 82.5 C196 83 184 83.2 172 83.4 Z" fill="url(#g-beak-up)"/>
+  <path d="M172 83.4 C183 83.2 194 83 204 83.3 C194 85.8 183 87 173 87 Z" fill="#6B737C"/>
+  <path d="M176 79 C185 78.6 193 79.6 199 81" stroke="#8C949C" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.8"/>
 
-  <!-- 하얀 눈테 + 눈 -->
-  <circle cx="150" cy="74" r="14.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
-  <circle cx="150.5" cy="74" r="8" fill="#0A0A0A"/>
-  <circle cx="153.5" cy="70.8" r="2.8" fill="#FFFFFF"/>
+  <!-- 눈선 (부리 → 눈테) -->
+  <path d="M172.5 80.6 C169 79.4 165.5 78.2 160.2 77.2" stroke="#1E2A12" stroke-width="1.9" stroke-linecap="round"/>
+
+  <!-- 볼 블러셔 -->
+  <ellipse cx="142" cy="90" rx="8" ry="4.8" fill="#FF7F9A" opacity="0.5" filter="url(#f-soft)"/>
+
+  <!-- ===== 백안: 깃털 눈테 + 눈 ===== -->
+  <g id="eye">
+  <circle cx="150.8" cy="75.2" r="14.6" fill="none" stroke="#4F6A15" stroke-width="2.4" opacity="0.35" filter="url(#f-soft)"/>
+  <circle cx="150.0" cy="74.0" r="12.6" fill="#FFFFFF"/>
+  <ellipse cx="163.00" cy="78.93" rx="2.5" ry="1.55" transform="rotate(20.8 163.00 78.93)" fill="#FFFFFF"/>
+  <ellipse cx="162.31" cy="80.46" rx="2.5" ry="1.55" transform="rotate(27.7 162.31 80.46)" fill="#FFFFFF"/>
+  <ellipse cx="161.44" cy="81.90" rx="2.5" ry="1.55" transform="rotate(34.6 161.44 81.90)" fill="#FFFFFF"/>
+  <ellipse cx="160.40" cy="83.22" rx="2.5" ry="1.55" transform="rotate(41.5 160.40 83.22)" fill="#FFFFFF"/>
+  <ellipse cx="159.22" cy="84.40" rx="2.5" ry="1.55" transform="rotate(48.5 159.22 84.40)" fill="#FFFFFF"/>
+  <ellipse cx="157.90" cy="85.44" rx="2.5" ry="1.55" transform="rotate(55.4 157.90 85.44)" fill="#FFFFFF"/>
+  <ellipse cx="156.46" cy="86.31" rx="2.5" ry="1.55" transform="rotate(62.3 156.46 86.31)" fill="#FFFFFF"/>
+  <ellipse cx="154.93" cy="87.00" rx="2.5" ry="1.55" transform="rotate(69.2 154.93 87.00)" fill="#FFFFFF"/>
+  <ellipse cx="153.33" cy="87.50" rx="2.5" ry="1.55" transform="rotate(76.2 153.33 87.50)" fill="#FFFFFF"/>
+  <ellipse cx="151.68" cy="87.80" rx="2.5" ry="1.55" transform="rotate(83.1 151.68 87.80)" fill="#FFFFFF"/>
+  <ellipse cx="150.00" cy="87.90" rx="2.5" ry="1.55" transform="rotate(90.0 150.00 87.90)" fill="#FFFFFF"/>
+  <ellipse cx="148.32" cy="87.80" rx="2.5" ry="1.55" transform="rotate(96.9 148.32 87.80)" fill="#FFFFFF"/>
+  <ellipse cx="146.67" cy="87.50" rx="2.5" ry="1.55" transform="rotate(103.8 146.67 87.50)" fill="#FFFFFF"/>
+  <ellipse cx="145.07" cy="87.00" rx="2.5" ry="1.55" transform="rotate(110.8 145.07 87.00)" fill="#FFFFFF"/>
+  <ellipse cx="143.54" cy="86.31" rx="2.5" ry="1.55" transform="rotate(117.7 143.54 86.31)" fill="#FFFFFF"/>
+  <ellipse cx="142.10" cy="85.44" rx="2.5" ry="1.55" transform="rotate(124.6 142.10 85.44)" fill="#FFFFFF"/>
+  <ellipse cx="140.78" cy="84.40" rx="2.5" ry="1.55" transform="rotate(131.5 140.78 84.40)" fill="#FFFFFF"/>
+  <ellipse cx="139.60" cy="83.22" rx="2.5" ry="1.55" transform="rotate(138.5 139.60 83.22)" fill="#FFFFFF"/>
+  <ellipse cx="138.56" cy="81.90" rx="2.5" ry="1.55" transform="rotate(145.4 138.56 81.90)" fill="#FFFFFF"/>
+  <ellipse cx="137.69" cy="80.46" rx="2.5" ry="1.55" transform="rotate(152.3 137.69 80.46)" fill="#FFFFFF"/>
+  <ellipse cx="137.00" cy="78.93" rx="2.5" ry="1.55" transform="rotate(159.2 137.00 78.93)" fill="#FFFFFF"/>
+  <ellipse cx="136.50" cy="77.33" rx="2.5" ry="1.55" transform="rotate(166.2 136.50 77.33)" fill="#FFFFFF"/>
+  <ellipse cx="136.20" cy="75.68" rx="2.5" ry="1.55" transform="rotate(173.1 136.20 75.68)" fill="#FFFFFF"/>
+  <ellipse cx="136.10" cy="74.00" rx="2.5" ry="1.55" transform="rotate(180.0 136.10 74.00)" fill="#FFFFFF"/>
+  <ellipse cx="136.20" cy="72.32" rx="2.5" ry="1.55" transform="rotate(186.9 136.20 72.32)" fill="#FFFFFF"/>
+  <ellipse cx="136.50" cy="70.67" rx="2.5" ry="1.55" transform="rotate(193.8 136.50 70.67)" fill="#FFFFFF"/>
+  <ellipse cx="137.00" cy="69.07" rx="2.5" ry="1.55" transform="rotate(200.8 137.00 69.07)" fill="#FFFFFF"/>
+  <ellipse cx="137.69" cy="67.54" rx="2.5" ry="1.55" transform="rotate(207.7 137.69 67.54)" fill="#FFFFFF"/>
+  <ellipse cx="138.56" cy="66.10" rx="2.5" ry="1.55" transform="rotate(214.6 138.56 66.10)" fill="#FFFFFF"/>
+  <ellipse cx="139.60" cy="64.78" rx="2.5" ry="1.55" transform="rotate(221.5 139.60 64.78)" fill="#FFFFFF"/>
+  <ellipse cx="140.78" cy="63.60" rx="2.5" ry="1.55" transform="rotate(228.5 140.78 63.60)" fill="#FFFFFF"/>
+  <ellipse cx="142.10" cy="62.56" rx="2.5" ry="1.55" transform="rotate(235.4 142.10 62.56)" fill="#FFFFFF"/>
+  <ellipse cx="143.54" cy="61.69" rx="2.5" ry="1.55" transform="rotate(242.3 143.54 61.69)" fill="#FFFFFF"/>
+  <ellipse cx="145.07" cy="61.00" rx="2.5" ry="1.55" transform="rotate(249.2 145.07 61.00)" fill="#FFFFFF"/>
+  <ellipse cx="146.67" cy="60.50" rx="2.5" ry="1.55" transform="rotate(256.2 146.67 60.50)" fill="#FFFFFF"/>
+  <ellipse cx="148.32" cy="60.20" rx="2.5" ry="1.55" transform="rotate(263.1 148.32 60.20)" fill="#FFFFFF"/>
+  <ellipse cx="150.00" cy="60.10" rx="2.5" ry="1.55" transform="rotate(270.0 150.00 60.10)" fill="#FFFFFF"/>
+  <ellipse cx="151.68" cy="60.20" rx="2.5" ry="1.55" transform="rotate(276.9 151.68 60.20)" fill="#FFFFFF"/>
+  <ellipse cx="153.33" cy="60.50" rx="2.5" ry="1.55" transform="rotate(283.8 153.33 60.50)" fill="#FFFFFF"/>
+  <ellipse cx="154.93" cy="61.00" rx="2.5" ry="1.55" transform="rotate(290.8 154.93 61.00)" fill="#FFFFFF"/>
+  <ellipse cx="156.46" cy="61.69" rx="2.5" ry="1.55" transform="rotate(297.7 156.46 61.69)" fill="#FFFFFF"/>
+  <ellipse cx="157.90" cy="62.56" rx="2.5" ry="1.55" transform="rotate(304.6 157.90 62.56)" fill="#FFFFFF"/>
+  <ellipse cx="159.22" cy="63.60" rx="2.5" ry="1.55" transform="rotate(311.5 159.22 63.60)" fill="#FFFFFF"/>
+  <ellipse cx="160.40" cy="64.78" rx="2.5" ry="1.55" transform="rotate(318.5 160.40 64.78)" fill="#FFFFFF"/>
+  <ellipse cx="161.44" cy="66.10" rx="2.5" ry="1.55" transform="rotate(325.4 161.44 66.10)" fill="#FFFFFF"/>
+  <ellipse cx="162.31" cy="67.54" rx="2.5" ry="1.55" transform="rotate(332.3 162.31 67.54)" fill="#FFFFFF"/>
+  <ellipse cx="163.00" cy="69.07" rx="2.5" ry="1.55" transform="rotate(339.2 163.00 69.07)" fill="#FFFFFF"/>
+  <ellipse cx="163.50" cy="70.67" rx="2.5" ry="1.55" transform="rotate(346.2 163.50 70.67)" fill="#FFFFFF"/>
+  <ellipse cx="163.80" cy="72.32" rx="2.5" ry="1.55" transform="rotate(353.1 163.80 72.32)" fill="#FFFFFF"/>
+  <ellipse cx="161.88" cy="77.18" rx="2.7" ry="1.6" transform="rotate(15.0 161.88 77.18)" fill="#FFFFFF"/>
+  <ellipse cx="161.48" cy="78.41" rx="2.7" ry="1.6" transform="rotate(21.0 161.48 78.41)" fill="#FFFFFF"/>
+  <ellipse cx="160.96" cy="79.58" rx="2.7" ry="1.6" transform="rotate(27.0 160.96 79.58)" fill="#FFFFFF"/>
+  <ellipse cx="160.32" cy="80.70" rx="2.7" ry="1.6" transform="rotate(33.0 160.32 80.70)" fill="#FFFFFF"/>
+  <ellipse cx="159.56" cy="81.74" rx="2.7" ry="1.6" transform="rotate(39.0 159.56 81.74)" fill="#FFFFFF"/>
+  <ellipse cx="158.70" cy="82.70" rx="2.7" ry="1.6" transform="rotate(45.0 158.70 82.70)" fill="#FFFFFF"/>
+  <ellipse cx="157.74" cy="83.56" rx="2.7" ry="1.6" transform="rotate(51.0 157.74 83.56)" fill="#FFFFFF"/>
+  <ellipse cx="156.70" cy="84.32" rx="2.7" ry="1.6" transform="rotate(57.0 156.70 84.32)" fill="#FFFFFF"/>
+  <ellipse cx="155.58" cy="84.96" rx="2.7" ry="1.6" transform="rotate(63.0 155.58 84.96)" fill="#FFFFFF"/>
+  <ellipse cx="154.41" cy="85.48" rx="2.7" ry="1.6" transform="rotate(69.0 154.41 85.48)" fill="#FFFFFF"/>
+  <ellipse cx="153.18" cy="85.88" rx="2.7" ry="1.6" transform="rotate(75.0 153.18 85.88)" fill="#FFFFFF"/>
+  <ellipse cx="151.92" cy="86.15" rx="2.7" ry="1.6" transform="rotate(81.0 151.92 86.15)" fill="#FFFFFF"/>
+  <ellipse cx="150.64" cy="86.28" rx="2.7" ry="1.6" transform="rotate(87.0 150.64 86.28)" fill="#FFFFFF"/>
+  <ellipse cx="149.36" cy="86.28" rx="2.7" ry="1.6" transform="rotate(93.0 149.36 86.28)" fill="#FFFFFF"/>
+  <ellipse cx="148.08" cy="86.15" rx="2.7" ry="1.6" transform="rotate(99.0 148.08 86.15)" fill="#FFFFFF"/>
+  <ellipse cx="146.82" cy="85.88" rx="2.7" ry="1.6" transform="rotate(105.0 146.82 85.88)" fill="#FFFFFF"/>
+  <ellipse cx="145.59" cy="85.48" rx="2.7" ry="1.6" transform="rotate(111.0 145.59 85.48)" fill="#FFFFFF"/>
+  <ellipse cx="144.42" cy="84.96" rx="2.7" ry="1.6" transform="rotate(117.0 144.42 84.96)" fill="#FFFFFF"/>
+  <ellipse cx="143.30" cy="84.32" rx="2.7" ry="1.6" transform="rotate(123.0 143.30 84.32)" fill="#FFFFFF"/>
+  <ellipse cx="142.26" cy="83.56" rx="2.7" ry="1.6" transform="rotate(129.0 142.26 83.56)" fill="#FFFFFF"/>
+  <ellipse cx="141.30" cy="82.70" rx="2.7" ry="1.6" transform="rotate(135.0 141.30 82.70)" fill="#FFFFFF"/>
+  <ellipse cx="140.44" cy="81.74" rx="2.7" ry="1.6" transform="rotate(141.0 140.44 81.74)" fill="#FFFFFF"/>
+  <ellipse cx="139.68" cy="80.70" rx="2.7" ry="1.6" transform="rotate(147.0 139.68 80.70)" fill="#FFFFFF"/>
+  <ellipse cx="139.04" cy="79.58" rx="2.7" ry="1.6" transform="rotate(153.0 139.04 79.58)" fill="#FFFFFF"/>
+  <ellipse cx="138.52" cy="78.41" rx="2.7" ry="1.6" transform="rotate(159.0 138.52 78.41)" fill="#FFFFFF"/>
+  <ellipse cx="138.12" cy="77.18" rx="2.7" ry="1.6" transform="rotate(165.0 138.12 77.18)" fill="#FFFFFF"/>
+  <ellipse cx="137.85" cy="75.92" rx="2.7" ry="1.6" transform="rotate(171.0 137.85 75.92)" fill="#FFFFFF"/>
+  <ellipse cx="137.72" cy="74.64" rx="2.7" ry="1.6" transform="rotate(177.0 137.72 74.64)" fill="#FFFFFF"/>
+  <ellipse cx="137.72" cy="73.36" rx="2.7" ry="1.6" transform="rotate(183.0 137.72 73.36)" fill="#FFFFFF"/>
+  <ellipse cx="137.85" cy="72.08" rx="2.7" ry="1.6" transform="rotate(189.0 137.85 72.08)" fill="#FFFFFF"/>
+  <ellipse cx="138.12" cy="70.82" rx="2.7" ry="1.6" transform="rotate(195.0 138.12 70.82)" fill="#FFFFFF"/>
+  <ellipse cx="138.52" cy="69.59" rx="2.7" ry="1.6" transform="rotate(201.0 138.52 69.59)" fill="#FFFFFF"/>
+  <ellipse cx="139.04" cy="68.42" rx="2.7" ry="1.6" transform="rotate(207.0 139.04 68.42)" fill="#FFFFFF"/>
+  <ellipse cx="139.68" cy="67.30" rx="2.7" ry="1.6" transform="rotate(213.0 139.68 67.30)" fill="#FFFFFF"/>
+  <ellipse cx="140.44" cy="66.26" rx="2.7" ry="1.6" transform="rotate(219.0 140.44 66.26)" fill="#FFFFFF"/>
+  <ellipse cx="141.30" cy="65.30" rx="2.7" ry="1.6" transform="rotate(225.0 141.30 65.30)" fill="#FFFFFF"/>
+  <ellipse cx="142.26" cy="64.44" rx="2.7" ry="1.6" transform="rotate(231.0 142.26 64.44)" fill="#FFFFFF"/>
+  <ellipse cx="143.30" cy="63.68" rx="2.7" ry="1.6" transform="rotate(237.0 143.30 63.68)" fill="#FFFFFF"/>
+  <ellipse cx="144.42" cy="63.04" rx="2.7" ry="1.6" transform="rotate(243.0 144.42 63.04)" fill="#FFFFFF"/>
+  <ellipse cx="145.59" cy="62.52" rx="2.7" ry="1.6" transform="rotate(249.0 145.59 62.52)" fill="#FFFFFF"/>
+  <ellipse cx="146.82" cy="62.12" rx="2.7" ry="1.6" transform="rotate(255.0 146.82 62.12)" fill="#FFFFFF"/>
+  <ellipse cx="148.08" cy="61.85" rx="2.7" ry="1.6" transform="rotate(261.0 148.08 61.85)" fill="#FFFFFF"/>
+  <ellipse cx="149.36" cy="61.72" rx="2.7" ry="1.6" transform="rotate(267.0 149.36 61.72)" fill="#FFFFFF"/>
+  <ellipse cx="150.64" cy="61.72" rx="2.7" ry="1.6" transform="rotate(273.0 150.64 61.72)" fill="#FFFFFF"/>
+  <ellipse cx="151.92" cy="61.85" rx="2.7" ry="1.6" transform="rotate(279.0 151.92 61.85)" fill="#FFFFFF"/>
+  <ellipse cx="153.18" cy="62.12" rx="2.7" ry="1.6" transform="rotate(285.0 153.18 62.12)" fill="#FFFFFF"/>
+  <ellipse cx="154.41" cy="62.52" rx="2.7" ry="1.6" transform="rotate(291.0 154.41 62.52)" fill="#FFFFFF"/>
+  <ellipse cx="155.58" cy="63.04" rx="2.7" ry="1.6" transform="rotate(297.0 155.58 63.04)" fill="#FFFFFF"/>
+  <ellipse cx="156.70" cy="63.68" rx="2.7" ry="1.6" transform="rotate(303.0 156.70 63.68)" fill="#FFFFFF"/>
+  <ellipse cx="157.74" cy="64.44" rx="2.7" ry="1.6" transform="rotate(309.0 157.74 64.44)" fill="#FFFFFF"/>
+  <ellipse cx="158.70" cy="65.30" rx="2.7" ry="1.6" transform="rotate(315.0 158.70 65.30)" fill="#FFFFFF"/>
+  <ellipse cx="159.56" cy="66.26" rx="2.7" ry="1.6" transform="rotate(321.0 159.56 66.26)" fill="#FFFFFF"/>
+  <ellipse cx="160.32" cy="67.30" rx="2.7" ry="1.6" transform="rotate(327.0 160.32 67.30)" fill="#FFFFFF"/>
+  <ellipse cx="160.96" cy="68.42" rx="2.7" ry="1.6" transform="rotate(333.0 160.96 68.42)" fill="#FFFFFF"/>
+  <ellipse cx="161.48" cy="69.59" rx="2.7" ry="1.6" transform="rotate(339.0 161.48 69.59)" fill="#FFFFFF"/>
+  <ellipse cx="161.88" cy="70.82" rx="2.7" ry="1.6" transform="rotate(345.0 161.88 70.82)" fill="#FFFFFF"/>
+  <ellipse cx="162.15" cy="72.08" rx="2.7" ry="1.6" transform="rotate(351.0 162.15 72.08)" fill="#FFFFFF"/>
+  <circle cx="150.0" cy="74.0" r="13.2" fill="none" stroke="url(#g-ringshade)" stroke-width="5"/>
+  <circle cx="150.4" cy="74.3" r="9.7" fill="#2B2620"/>
+  <circle cx="150.4" cy="74.3" r="8.8" fill="url(#g-iris)"/>
+  <path d="M155.30 74.30 L158.50 74.30" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M155.19 75.32 L158.32 75.98" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M154.88 76.29 L157.80 77.59" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M154.36 77.18 L156.95 79.06" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M153.68 77.94 L155.82 80.32" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M152.85 78.54 L154.45 81.31" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M151.91 78.96 L152.90 82.00" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M150.91 79.17 L151.25 82.36" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M149.89 79.17 L149.55 82.36" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M148.89 78.96 L147.90 82.00" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M147.95 78.54 L146.35 81.31" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M147.12 77.94 L144.98 80.32" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M146.44 77.18 L143.85 79.06" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M145.92 76.29 L143.00 77.59" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M145.61 75.32 L142.48 75.98" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M145.50 74.30 L142.30 74.30" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M145.61 73.28 L142.48 72.62" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M145.92 72.31 L143.00 71.01" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M146.44 71.42 L143.85 69.54" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M147.12 70.66 L144.98 68.28" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M147.95 70.06 L146.35 67.29" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M148.89 69.64 L147.90 66.60" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M149.89 69.43 L149.55 66.24" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M150.91 69.43 L151.25 66.24" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M151.91 69.64 L152.90 66.60" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M152.85 70.06 L154.45 67.29" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M153.68 70.66 L155.82 68.28" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M154.36 71.42 L156.95 69.54" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M154.88 72.31 L157.80 71.01" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <path d="M155.19 73.28 L158.32 72.62" stroke="#8A5E3A" stroke-width="0.42" opacity="0.38"/>
+  <circle cx="150.6" cy="74.6" r="4.5" fill="#060403"/>
+  <circle cx="150.4" cy="74.3" r="8.8" fill="url(#g-lid)"/>
+  <path d="M144.80 80.60 A8.1 8.1 0 0 0 157.20 77.60" stroke="#FFFFFF" stroke-width="0.9" fill="none" opacity="0.32" stroke-linecap="round"/>
+  <ellipse cx="153.40" cy="70.40" rx="3.0" ry="2.4" transform="rotate(-25 153.40 70.40)" fill="#FFFFFF"/>
+  <circle cx="147.00" cy="78.00" r="1.15" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="155.60" cy="73.80" r="0.6" fill="#FFFFFF" opacity="0.7"/>
+  </g>
 </svg>
