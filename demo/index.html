@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhiteEye 데모 · 의심거래 심사</title>
+<meta name="description" content="가짜 데이터로 눌러 보는 WhiteEye 심사 대시보드 데모 — 심사 대기 목록 · 관계망 · 모델 비교">
+<meta property="og:title" content="WhiteEye 데모 · 의심거래 심사">
+<meta property="og:description" content="가짜 데이터로 눌러 보는 심사 대시보드 — 숫자는 모두 예시">
+<meta property="og:image" content="https://whiteeye-dl.github.io/og.png">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root{--ink:#0A0A0A;--sub:#6B6B6B;--line:#E7E7E7;--soft:#F5F5F3;--red:#FF5A4E;--red-d:#C7372C;--red-l:#FFEDEB;
+    --font:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+  header.top{border-bottom:2px solid var(--ink);background:#fff}
+  header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px}
+  header.top h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em}
+  header.top h1 span{background:linear-gradient(transparent 62%,var(--red) 62%,var(--red) 88%,transparent 88%)}
+  .badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff}
+  .badge b{color:var(--red)}
+  header.top .back{margin-left:auto;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none}
+  header.top .back:hover{color:var(--ink)}
+
+  .steps{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 6px}
+  .steps button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:700}
+  .steps button i{font-style:normal;font-family:var(--mono);font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+  .steps button.on{border-color:var(--ink)}
+  .steps button.on i{background:var(--ink);color:#fff}
+  .steps .arrow{align-self:center;color:#BDBDBD}
+  .step-note{min-height:24px;font-size:14px;color:#333;padding:2px 2px 10px}
+  .step-note b{color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:38% 1fr;gap:16px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .panel{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:#fff;min-width:0}
+  .panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .panel-head h2{margin:0;font-size:17px;font-weight:800}
+  .sid{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--ink);border-radius:5px;padding:1px 6px}
+  .roles{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .roles span{font-size:11px;font-weight:700;color:var(--red-d);background:var(--red-l);border-radius:999px;padding:2px 8px}
+  .hint{font-size:12px;color:var(--sub);margin:8px 0 0}
+
+  .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px;color:var(--sub)}
+  .controls select{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff;color:var(--ink)}
+  table.q{width:100%;border-collapse:collapse;font-size:13px}
+  table.q th{font-size:11px;color:var(--sub);text-align:left;font-weight:700;padding:4px 6px;border-bottom:1px solid var(--line)}
+  table.q td{padding:7px 6px;border-bottom:1px solid #F0F0F0;white-space:nowrap}
+  table.q tr.row{cursor:pointer}
+  table.q tr.row:hover td{background:var(--soft)}
+  table.q tr.row.sel td{background:var(--red-l)}
+  table.q .rank{font-family:var(--mono);color:var(--sub)}
+  table.q .acc{color:var(--sub);font-size:12px}
+  .score{display:flex;align-items:center;gap:6px}
+  .score .bar{width:56px;height:6px;border-radius:3px;background:#EEE;overflow:hidden}
+  .score .bar i{display:block;height:100%;background:#9A9A9A}
+  .score.hi .bar i{background:var(--red)}
+  .score.hi b{color:var(--red-d)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #CFCFCF}
+  .dot.normal{background:#9A9A9A;border-color:#9A9A9A}
+  .dot.investigate{background:var(--red);border-color:var(--red)}
+  .dot.hold{background:#fff;border-color:var(--ink)}
+
+  .detail{display:grid;grid-template-columns:1fr 230px;gap:14px}
+  @media (max-width:1060px){.detail{grid-template-columns:1fr}}
+  #cy{height:340px;border-radius:12px;background:
+    radial-gradient(circle at 1px 1px,#E9E9E9 1px,transparent 0) 0 0/18px 18px, #FCFCFB;border:1px solid var(--line)}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:6px}
+  .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+  .facts{font-size:13px}
+  .facts .big{font-size:30px;font-weight:900;line-height:1;margin:2px 0}
+  .facts .big small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px}
+  .facts dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0}
+  .facts dt{color:var(--sub)}
+  .facts dd{margin:0;font-weight:600}
+  .why{list-style:none;padding:0;margin:6px 0 0;font-size:12.5px}
+  .why li{padding:3px 0 3px 12px;position:relative}
+  .why li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .decide{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
+  .decide button{border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:8px 4px;font-size:13px;font-weight:700}
+  .decide button.on{background:var(--ink);color:#fff}
+  .decide button[data-d=investigate].on{background:var(--red);border-color:var(--red)}
+  .note{font-size:11.5px;color:var(--sub);margin-top:8px}
+
+  .s3{margin:16px 0 28px}
+  .bars{display:grid;gap:10px;margin-top:6px}
+  .brow{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;align-items:center;font-size:14px}
+  .brow .track{height:14px;background:#F0F0F0;border-radius:7px;overflow:hidden}
+  .brow .track i{display:block;height:100%;background:#9A9A9A;border-radius:7px;transition:width .4s}
+  .brow.best .track i{background:var(--red)}
+  .brow .n{font-weight:800;text-align:right}
+  .brow .n small{font-weight:500;color:var(--sub)}
+  @media (max-width:640px){.brow{grid-template-columns:1fr 70px}.brow .track{grid-column:1/-1;order:3}}
+  footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>White<span>Eye</span> 데모</h1>
+    <span class="badge">가짜 데이터 데모 · <b>숫자는 모두 예시</b></span>
+    <a class="back" href="../" target="_top">프로젝트 안내로 ←</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="steps" aria-label="AI가 거래를 보는 순서">
+    <button data-step="1"><i>1</i>거래</button><span class="arrow">→</span>
+    <button data-step="2"><i>2</i>그래프</button><span class="arrow">→</span>
+    <button data-step="3"><i>3</i>점수</button><span class="arrow">→</span>
+    <button data-step="4"><i>4</i>심사</button>
+  </nav>
+  <p class="step-note" id="stepNote"></p>
+
+  <div class="grid">
+    <section class="panel" id="s01">
+      <div class="panel-head"><span class="sid">S-01</span><h2>심사 대기 목록</h2>
+        <div class="roles"><span>서비스</span><span>기준모델·평가</span></div></div>
+      <div class="controls">
+        <label>날짜 <select id="date"></select></label>
+        <label>하루 검토 <select id="k"><option>5</option><option selected>10</option><option>20</option></select> 건</label>
+      </div>
+      <table class="q"><thead><tr><th>순위</th><th>거래</th><th>보냄 → 받음</th><th>금액</th><th>위험 (예시)</th><th>판단</th></tr></thead>
+        <tbody id="queue"></tbody></table>
+      <p class="hint">위험점수 순으로 하루 K건만 사람이 검토해요. 행을 누르면 오른쪽에 관계망이 나와요.</p>
+    </section>
+
+    <section class="panel" id="s02">
+      <div class="panel-head"><span class="sid">S-02</span><h2>거래 상세 · 관계망</h2>
+        <div class="roles"><span>서비스</span><span>GNN</span><span>XAI</span></div></div>
+      <div class="detail">
+        <div>
+          <div id="cy" role="img" aria-label="선택한 거래 주변 계좌 관계망"></div>
+          <div class="legend"><span><i style="background:#FF5A4E"></i>선택한 거래</span><span><i style="background:#0A0A0A"></i>근거 거래</span><span><i style="background:#CFCFCF"></i>주변 거래</span></div>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel s3" id="s03">
+    <div class="panel-head"><span class="sid">S-03</span><h2>모델 비교</h2>
+      <div class="roles"><span>기준모델·평가</span><span>GNN</span><span>시간모델</span></div></div>
+    <p class="hint" style="margin:0 0 6px">5일 동안 위험점수 상위 <b>10건</b>만 검토했을 때 찾은 자금세탁 거래 수 (예시). 정확도가 아니라 이 숫자로 비교해요.</p>
+    <div class="bars" id="bars"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">WhiteEye-DL · 팀원 이해용 데모 — 실제 모델 · 실제 데이터가 아니에요. 계좌 · 거래는 모두 만든 값입니다.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
