@@ -71,7 +71,7 @@
     <filter id="f-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
     <filter id="f-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
     <clipPath id="c-body">
-      <path d="M177 90 C179 64 157 49 135 53 C117 56 106 69 100 85 C88 99 70 115 58 133 L52 141 C70 151 98 157 124 152 C152 146 175 120 177 90 Z"/>
+      <path d="M172 76 L166 62 L150 52 L132 50 L114 44 L120 56 L106 64 L90 84 L72 108 L60 124 L52 134 L88 148 L128 142 L156 122 L171 98 L174 86 Z"/>
     </clipPath>
   </defs>
 
@@ -84,39 +84,45 @@
   <!-- 바닥 그림자 -->
   <ellipse cx="114" cy="163" rx="34" ry="5" fill="#000" opacity="0.18" filter="url(#f-shadow)"/>
 
-  <!-- 꼬리 (두 장) -->
-  <path d="M66 134 L30 160 Q34 164 40 163 L74 144 Z" fill="#0E0F11"/>
-  <path d="M70 140 L36 172 Q41 175 47 172 L80 148 Z" fill="#1F2226"/>
-  <path d="M66 134 L30 160" stroke="#6F7885" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+  <!-- 꼬리 (칼날 두 장) -->
+  <path d="M66 124 L10 150 L30 150 L70 134 Z" fill="#0E0F11"/>
+  <path d="M70 132 L18 170 L38 166 L80 140 Z" fill="#1C1F23"/>
+  <path d="M66 124 L10 150" stroke="#5C6470" stroke-width="1" stroke-linecap="round"/>
+  <path d="M70 132 L18 170" stroke="#3E444C" stroke-width="0.8" stroke-linecap="round"/>
 
-  <!-- 몸 -->
+  <!-- 몸 (면 분할 음영) -->
   <g clip-path="url(#c-body)">
-    <rect width="240" height="240" fill="url(#g-back)"/>
-    <!-- 배 · 옆구리 -->
-    <path d="M184 92 C180 130 152 152 112 157 C90 159 76 154 66 149 C94 137 128 128 151 111 C164 102 172 98 184 92 Z" fill="url(#g-belly)"/>
-    <!-- 옆구리 음영 -->
-    <path d="M70 148 C96 140 118 134 136 124 C126 140 104 150 80 152 Z" fill="#000000" opacity="0.35"/>
-    <!-- 노란 목 · 가슴 -->
-    <path d="M178 80 C180 99 171 113 154 119 C142 123 131 122 124 118 C139 112 151 103 159 90 C164 84 171 80 178 80 Z" fill="url(#g-throat)"/>
-    <!-- 머리 광택 -->
-    <ellipse cx="140" cy="60" rx="22" ry="8" fill="#9FB8FF" opacity="0.32" filter="url(#f-soft)" transform="rotate(-12 140 60)"/>
-    <!-- 날개 -->
-    <path d="M151 95 C129 90 104 99 86 115 C73 126 63 138 55 150 C82 146 110 140 131 128 C145 120 153 108 151 95 Z" fill="url(#g-wing)"/>
-    <!-- 날개 덮깃 줄 -->
-    <path d="M148 99 C132 97 116 102 103 111" stroke="#6F7885" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>
-    <!-- 첫째날개깃 (끝이 밝은 테) -->
-    <path d="M139 110 C119 114 99 125 80 141" stroke="#000000" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M131 119 C114 125 98 134 84 145" stroke="#000000" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M140 108 C120 112 100 123 81 139" stroke="#8E98A6" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.6"/>
-    <path d="M132 117 C115 123 99 132 85 143" stroke="#8E98A6" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <rect width="240" height="240" fill="#141619"/>
+    <!-- 머리 윗면 (빛 받는 면) -->
+    <path d="M172 76 L166 62 L150 52 L132 50 L114 44 L120 56 L136 64 L156 70 Z" fill="#3B414A"/>
+    <path d="M150 52 L132 50 L114 44 L124 52 Z" fill="#5A6370"/>
+    <!-- 등 -->
+    <path d="M120 56 L106 64 L90 84 L72 108 L104 92 L128 72 L136 64 Z" fill="#23272C"/>
+    <!-- 배 · 옆구리 (그늘 면) -->
+    <path d="M52 134 L88 148 L128 142 L156 122 L171 98 L150 110 L118 126 L84 134 Z" fill="#0B0C0D"/>
+    <!-- 노란 목 (각진 면 두 개) -->
+    <path d="M174 86 L171 98 L156 122 L146 112 L158 96 L162 84 Z" fill="#F2C230"/>
+    <path d="M174 86 L162 84 L158 96 L171 98 Z" fill="#FFE04D"/>
+    <!-- 날개 (칼날) -->
+    <path d="M150 90 L124 86 L98 96 L74 116 L44 142 L92 128 L124 114 L146 100 Z" fill="#1E2125"/>
+    <path d="M150 90 L124 86 L98 96 L112 98 L132 94 Z" fill="#3A4049"/>
+    <path d="M134 100 L104 110 L56 138" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M126 108 L98 120 L66 136" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M135 98.5 L105 108.5 L57 136.5" stroke="#7D8794" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.75"/>
+    <path d="M127 106.5 L99 118.5 L67 134.5" stroke="#7D8794" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path d="M150 90 L124 86 L98 96" stroke="#8E98A6" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.8"/>
   </g>
+  <!-- 실루엣 윤곽 하이라이트 (정수리 · 등) -->
+  <path d="M166 62 L150 52 L132 50 L114 44" stroke="#9AA4B2" stroke-width="1.1" fill="none" stroke-linejoin="miter" opacity="0.7"/>
 
-  <!-- 발 (간선을 감싸 쥠) -->
-  <g stroke="#55606B" stroke-width="3.6" stroke-linecap="round" fill="none">
-    <path d="M106 150 L103 163"/>
-    <path d="M103 163 Q97 163 94 167 M103 163 Q108 166 109 170"/>
-    <path d="M124 149 L126 159"/>
-    <path d="M126 159 Q120 160 118 164 M126 159 Q131 161 133 165"/>
+  <!-- 발 (간선을 움켜쥔 발톱) -->
+  <g stroke="#4A525C" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+    <path d="M104 146 L101 163"/>
+    <path d="M122 144 L125 158"/>
+  </g>
+  <g fill="#2A2F35">
+    <path d="M101 163 L92 166 L95 169 Z"/><path d="M101 163 L108 170 L104 171 Z"/>
+    <path d="M125 158 L116 162 L119 165 Z"/><path d="M125 158 L132 165 L128 166 Z"/>
   </g>
 
   <!-- 부리: 위 · 아래 -->
@@ -126,9 +132,6 @@
 
   <!-- 눈선 (부리 → 눈테) -->
   <path d="M172.5 80.6 C169 79.4 165.5 78.2 160.2 77.2" stroke="#1E2A12" stroke-width="1.9" stroke-linecap="round"/>
-
-  <!-- 볼 블러셔 -->
-  <ellipse cx="142" cy="90" rx="8" ry="4.8" fill="#FF7F9A" opacity="0.5" filter="url(#f-soft)"/>
 
   <!-- ===== 백안 오라 ===== -->
   <g id="aura">
@@ -293,6 +296,9 @@
   <circle cx="155.60" cy="73.80" r="0.6" fill="#FFFFFF" opacity="0.7"/>
   <circle cx="150.4" cy="74.3" r="8.1" fill="none" stroke="#FF5A4E" stroke-width="0.9" opacity="0.7"/>
   </g>
+  <!-- 매서운 눈썹: 눈테 위를 사선으로 덮음 -->
+  <path d="M124 53 L174 69.5 L162 70.5 L135 65.5 L128 60 Z" fill="#0D0E10"/>
+  <path d="M135 65.5 L162 70.5" stroke="#FF5A4E" stroke-width="0.9" opacity="0.8" stroke-linecap="round"/>
   <!-- 반짝임 -->
   <g id="sparkle">
     <path d="M168 50 L169.5 56.5 L176 58 L169.5 59.5 L168 66 L166.5 59.5 L160 58 L166.5 56.5 Z" fill="#FFFFFF" filter="url(#f-glow)" opacity="0.9"/>
