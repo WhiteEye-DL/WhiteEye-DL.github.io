@@ -97,6 +97,9 @@
   .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:st}
   .stage{padding:18px 18px 20px;display:flex;flex-direction:column}
   .stage .top{display:flex;align-items:center;gap:8px}
+  .stage .d{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+  .hero .when{margin:14px 0 0;font-size:15px;font-weight:700}
+  .hero .when span{color:var(--sub);font-weight:500}
   .stage .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
   .stage h3{margin:12px 0 8px;font-size:17px;line-height:1.35}
   .stage ul{margin:0;padding-left:18px;font-size:14px;color:var(--sub)}
@@ -199,6 +202,7 @@
       <div class="kicker">TEMPORAL GRAPH LEARNING · AML</div>
       <h1>White<span>Eye</span><small>프로젝트 안내</small></h1>
       <p class="lead">계좌 사이의 돈 흐름을 그래프로 보고 시간에 따라 바뀌는 관계를 학습해, 담당자가 <b>먼저 봐야 할 자금세탁 의심거래</b>를 골라 주는 AI를 만듭니다.</p>
+      <p class="when">📅 2026.12.8(화) ~ 12.18(금) <span>· 평일 9일 · 12/18 발표</span></p>
       <div class="q">
         <b>핵심 질문</b>
         <p>같은 수의 거래를 검토할 때, 그래프 딥러닝은 그래프 통계를 포함한 기존 머신러닝보다 더 많은 자금세탁 거래를 찾아낼 수 있을까?</p>
@@ -268,37 +272,37 @@
     <p class="sec-sub">다음 단계로 넘어가는 기준은 날짜가 아니라 <b>완료 조건</b>이에요.</p>
     <div class="stages">
       <div class="card stage" data-roles="data gnn">
-        <div class="top"><span class="n">1</span><span class="mine">내 일</span></div>
+        <div class="top"><span class="n">1</span><span class="d">12/10</span><span class="mine">내 일</span></div>
         <h3>데이터 검증</h3>
         <ul><li>다운로드 · 라이선스 확인</li><li>라벨 · 시간 · 계좌 ID 분석</li><li>GPU 스모크 테스트 (10만~50만 건)</li></ul>
         <div class="done"><b>완료 조건</b>데이터를 쓸 수 있고, GNN이 GPU에서 돈다</div>
       </div>
       <div class="card stage" data-roles="data base">
-        <div class="top"><span class="n">2</span><span class="mine">내 일</span></div>
+        <div class="top"><span class="n">2</span><span class="d">12/11–12/14</span><span class="mine">내 일</span></div>
         <h3>기준선 확립</h3>
         <ul><li>시간순 분할 확정</li><li>규칙 · LightGBM · 그래프 통계 성능 기록</li><li>공통 평가 코드</li></ul>
         <div class="done"><b>완료 조건</b>모두가 같은 분할 · 같은 평가 코드로 잰다</div>
       </div>
       <div class="card stage" data-roles="gnn temporal base">
-        <div class="top"><span class="n">3</span><span class="mine">내 일</span></div>
+        <div class="top"><span class="n">3</span><span class="d">12/14–12/15</span><span class="mine">내 일</span></div>
         <h3>딥러닝 비교</h3>
         <ul><li>GraphSAGE · GAT 학습</li><li>같은 평가셋으로 비교</li><li>시간 특성 추가 실험</li></ul>
         <div class="done"><b>완료 조건</b>기준선 대비 결과표 (지든 이기든)</div>
       </div>
       <div class="card stage" data-roles="service xai">
-        <div class="top"><span class="n">4</span><span class="mine">내 일</span></div>
+        <div class="top"><span class="n">4</span><span class="d">12/15</span><span class="mine">내 일</span></div>
         <h3>서비스 통합</h3>
         <ul><li>거래별 점수 API</li><li>심사 큐 · 관계망 UI</li><li>근거 거래 확인</li></ul>
         <div class="done"><b>완료 조건</b>큐에서 거래를 골라 근거까지 볼 수 있다</div>
       </div>
       <div class="card stage" data-roles="data base gnn temporal service xai">
-        <div class="top"><span class="n">5</span><span class="mine">내 일</span></div>
+        <div class="top"><span class="n">5</span><span class="d">12/16–12/18</span><span class="mine">내 일</span></div>
         <h3>최종 검증 · 발표</h3>
         <ul><li>테스트 결과 · 실패 사례</li><li>한계 정리</li><li>시연 · 재현 코드</li></ul>
         <div class="done"><b>완료 조건</b>누가 돌려도 같은 숫자가 나온다</div>
       </div>
     </div>
-    <p class="period">📅 전체 기간은 첫 회의에서 정해요.</p>
+    <p class="period">📅 <b>2026.12.8(화) ~ 12.18(금)</b> · 평일 9일 · 12/8~12/9는 준비(주제 · 역할 · 기획서)<br>🚨 마감 — 12/9 18:00 기획서 · 12/14 데이터 명세서 · 12/15 09:00 보고서 · PPT 초안 · 12/18 09:00 최종본 · 13:00 발표 · 17:50 평가지 · 22:00 전체 파일</p>
   </section>
 
   <!-- 04 -->
@@ -404,7 +408,7 @@
     <div class="card decide">
       <label><input type="checkbox"><div><b>① 메인 데이터 다운로드 담당과 공유 방식</b><span>원본은 GitHub에 올리지 않으니 팀 드라이브 경로를 정해요</span></div></label>
       <label><input type="checkbox"><div><b>② 팀원별 역할</b><span>5인이면 XAI 역할을 나눠 맡을지, 6인이면 따로 둘지</span></div></label>
-      <label><input type="checkbox"><div><b>③ 프로젝트 기간과 GPU 환경</b><span>Colab / 개인 GPU — 라이브러리 버전도 여기 맞춰 고정</span></div></label>
+      <label><input type="checkbox"><div><b>③ GPU 환경</b><span>Colab / 개인 GPU — 라이브러리 버전도 여기 맞춰 고정</span></div></label>
       <label><input type="checkbox"><div><b>④ 공통 평가 기준과 필수 기능</b><span>K 값, 분할 날짜 경계, MVP 범위</span></div></label>
       <label><input type="checkbox"><div><b>⑤ 데이터 검증 실패 시 대체 범위</b><span>AMLworld를 못 쓰면 어디까지 줄일지</span></div></label>
     </div>
