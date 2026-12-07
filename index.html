@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://whiteeye-dl.github.io/og.png">
 <meta property="og:url" content="https://whiteeye-dl.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<script>if(window.self!==window.top||new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
@@ -27,6 +28,40 @@
   body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+
+  /* ---------- embed (노션 등 다른 페이지 안에 들어갈 때: 한 화면 요약) ---------- */
+  #embed{display:none}
+  html.embed body>*:not(#embed){display:none!important}
+  html.embed body{background:#fff}
+  html.embed #embed{display:block;padding:14px 20px 12px}
+  .e-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .e-top img{width:40px;height:40px}
+  .e-top h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .e-top h1 span{background:linear-gradient(transparent 62%,var(--green) 62%,var(--green) 88%,transparent 88%)}
+  .e-chip{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
+  .e-chip.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .e-chip.hot b{color:var(--green)}
+  .e-open{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none;color:var(--sub)}
+  .e-open:hover{color:var(--ink)}
+  .e-line{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0 10px;counter-reset:e}
+  .e-st{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px 13px;background:#fff}
+  .e-st .d{font-size:12px;font-weight:700;color:var(--sub)}
+  .e-st h3{margin:2px 0 3px;font-size:15px;line-height:1.3}
+  .e-st h3 i{font-style:normal;font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:5px;padding:0 5px;margin-right:6px}
+  .e-st p{margin:0;font-size:12px;color:var(--sub);line-height:1.45}
+  .e-st .due{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--green-d)}
+  .e-st.now{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--green)}
+  .e-st.now .d::after{content:" · 지금";color:var(--green-d)}
+  .e-st.past{opacity:.45}
+  .e-q{margin:12px 0 0;padding:8px 14px;border-left:4px solid var(--ink);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px;font-weight:600}
+  .e-q b{font-size:11px;letter-spacing:.12em;color:var(--sub);margin-right:10px}
+  .e-bot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+  .e-bot .lab{font-weight:800;margin-right:2px}
+  .e-bot a{text-decoration:none;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+  .e-bot a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .e-bot .sep{width:1px;height:18px;background:var(--line);margin:0 6px}
+  @media (max-width:900px){ .e-line{grid-template-columns:repeat(3,1fr)} }
 
   /* ---------- hero ---------- */
   .hero{background:#fff;color:var(--ink);position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
@@ -200,6 +235,37 @@
 </style>
 </head>
 <body>
+
+<div id="embed">
+  <div class="e-top">
+    <img src="logo.svg" alt="">
+    <h1>White<span>Eye</span></h1>
+    <span class="e-chip">📅 12/8(화) ~ 12/18(금) · 평일 9일</span>
+    <span class="e-chip hot" id="eNext"></span>
+    <a class="e-open" href="https://whiteeye-dl.github.io/" target="_blank" rel="noopener">전체 안내 보기 ↗</a>
+  </div>
+  <div class="e-q"><b>핵심 질문</b>같은 수의 거래를 검토할 때, 그래프 딥러닝은 그래프 통계를 넣은 머신러닝보다 더 많은 자금세탁 거래를 찾아낼까?</div>
+  <div class="e-line">
+    <div class="e-st" data-s="2026-12-08" data-e="2026-12-09"><div class="d">12/8 ~ 12/9</div><h3><i>0</i>준비</h3><p>주제 · 역할 분담 · 기획서</p><span class="due">🚨 12/9 18:00 기획서</span></div>
+    <div class="e-st" data-s="2026-12-10" data-e="2026-12-10"><div class="d">12/10</div><h3><i>1</i>데이터 검증</h3><p>로딩 · 품질 점검 · GPU 테스트</p></div>
+    <div class="e-st" data-s="2026-12-11" data-e="2026-12-14"><div class="d">12/11 ~ 12/14</div><h3><i>2</i>기준선 확립</h3><p>시간순 분할 · 평가 코드 · 기준선</p><span class="due">12/14 데이터 명세서</span></div>
+    <div class="e-st" data-s="2026-12-14" data-e="2026-12-15"><div class="d">12/14 ~ 12/15</div><h3><i>3</i>딥러닝 비교</h3><p>GNN · 시간 정보 · 같은 평가셋</p><span class="due">🚨 12/15 09:00 초안</span></div>
+    <div class="e-st" data-s="2026-12-15" data-e="2026-12-15"><div class="d">12/15</div><h3><i>4</i>서비스 통합</h3><p>심사 큐 · 관계망 데모</p></div>
+    <div class="e-st" data-s="2026-12-16" data-e="2026-12-18"><div class="d">12/16 ~ 12/18</div><h3><i>5</i>검증 · 발표</h3><p>보고서 · PPT · 리허설</p><span class="due">🚨 12/18 13:00 발표</span></div>
+  </div>
+  <div class="e-bot">
+    <span class="lab">내 역할 →</span>
+    <a href="https://whiteeye-dl.github.io/?role=data#roles" target="_blank" rel="noopener">🗃️ 데이터</a>
+    <a href="https://whiteeye-dl.github.io/?role=base#roles" target="_blank" rel="noopener">📐 기준모델·평가</a>
+    <a href="https://whiteeye-dl.github.io/?role=gnn#roles" target="_blank" rel="noopener">🕸️ GNN</a>
+    <a href="https://whiteeye-dl.github.io/?role=temporal#roles" target="_blank" rel="noopener">⏱️ 시간모델</a>
+    <a href="https://whiteeye-dl.github.io/?role=service#roles" target="_blank" rel="noopener">🖥️ 서비스</a>
+    <a href="https://whiteeye-dl.github.io/?role=xai#roles" target="_blank" rel="noopener">🔍 XAI</a>
+    <span class="sep"></span>
+    <a href="https://github.com/WhiteEye-DL" target="_blank" rel="noopener">🐙 GitHub</a>
+    <a href="https://github.com/WhiteEye-DL/WhiteEye-DL_AI/blob/dev/experiments/README.md" target="_blank" rel="noopener">📒 실험 기록표</a>
+  </div>
+</div>
 
 <header class="hero">
   <div class="wrap">
@@ -472,6 +538,23 @@
   buttons.forEach(b => b.addEventListener("click", () => apply(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.role)));
   const init = new URLSearchParams(location.search).get("role");
   if (init && ROLES[init]) apply(init);
+
+  // embed: 오늘 단계 · 다음 마감
+  (function(){
+    const DUE=[["2026-12-09T18:00","기획서"],["2026-12-14T23:59","데이터 명세서"],["2026-12-15T09:00","보고서 · PPT 초안"],["2026-12-18T09:00","최종본"],["2026-12-18T13:00","발표"],["2026-12-18T22:00","전체 파일"]];
+    const now=new Date(), day=now.toISOString().slice(0,10);
+    const kst=new Date(now.getTime()+9*3600e3).toISOString().slice(0,10);
+    document.querySelectorAll(".e-st").forEach(el=>{
+      if(kst>el.dataset.e) el.classList.add("past");
+      else if(kst>=el.dataset.s) el.classList.add("now");
+    });
+    const nx=DUE.find(d=>new Date(d[0]+"+09:00")>now), el=document.getElementById("eNext");
+    if(el){
+      if(!nx){el.textContent="🎉 프로젝트 종료";return}
+      const t=new Date(nx[0]+"+09:00"), dd=Math.ceil((new Date(nx[0].slice(0,10)+"T00:00+09:00")-new Date(kst+"T00:00+09:00"))/864e5);
+      el.innerHTML=`다음 마감 · ${t.getMonth()+1}/${t.getDate()} ${nx[1]} <b>${dd<=0?"D-DAY":"D-"+dd}</b>`;
+    }
+  })();
 </script>
 </body>
 </html>
