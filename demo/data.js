@@ -107,7 +107,7 @@
     const group = sel.group && sel.pattern ? data.txs.filter(t => t.group === sel.group && t.id !== sel.id) : [];
     const groupIds = new Set(group.map(t => t.id));
     const near = data.txs
-      .filter(t => t.id !== sel.id && !groupIds.has(t.id) && (focus.has(t.from) || focus.has(t.to)))
+      .filter(t => t.id !== sel.id && t.date === sel.date && !groupIds.has(t.id) && (focus.has(t.from) || focus.has(t.to)))
       .sort((a, b) => b.score - a.score);
     const edges = [{ t: sel, role: "selected" }, ...group.map(t => ({ t, role: "evidence" }))];
     const nodes = new Set();

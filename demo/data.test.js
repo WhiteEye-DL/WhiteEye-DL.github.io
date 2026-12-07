@@ -56,3 +56,14 @@ test("compareModels", () => {
   assert.deepStrictEqual(m.map(x => x.model), ["규칙 기반", "LightGBM + 그래프 통계", "GNN (GraphSAGE)"]);
   assert.ok(m[0].found < m[1].found && m[1].found < m[2].found, JSON.stringify(m));
 });
+
+test("subgraph: 주변 거래는 선택 거래와 같은 날만", () => {
+  const d = makeData(7);
+  const byId = new Map(d.txs.map(t => [t.id, t]));
+  for (const sel of d.txs) {
+    const g = subgraph(d, sel.id);
+    for (const e of g.edges.filter(e => e.role === "other")) {
+      assert.equal(byId.get(e.id).date, sel.date, `${sel.id}: ${e.id}`);
+    }
+  }
+});
