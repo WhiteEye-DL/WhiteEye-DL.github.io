@@ -1,4 +1,4 @@
-# INTERFACE_SPEC — 통합 연동 명세 (v0.1 · 검토안)
+# INTERFACE_SPEC — 통합 연동 명세 (v0.2 · 검토안)
 
 > **BE API 계약 v2.1**(`WhiteEye-DL_BE/docs/API.md`, 이성진)이 기준이다. 이 문서는 그것을 바꾸지 않고, RAG · 보고 단계를 **깨지 않는 확장**으로만 더한다.
 > 기계가 읽는 정의: [`schemas/`](schemas/) (JSON Schema 2020-12), 예시: [`examples/`](examples/).
@@ -18,7 +18,7 @@
 
 | 파일 | 열 |
 |---|---|
-| `scores_<model_run_id>.parquet` | `tx_id`, `day`, `score`(raw), `rank_in_day`(1부터, 동점 tx_id 오름차순), `model_run_id` |
+| `scores_<model_run_id>.parquet` | `tx_id`, `day`, `score`(raw), `rank_in_day`(1부터, 동점 tx_id 오름차순으로 AI가 만들어 넣음. BE는 이 값을 그대로 순위로 씀), `model_run_id` |
 | `rule_hits_v<번호>.parquet` | `tx_id`, `rule_id`, `reason_text` |
 | `related_<run_id>.parquet` (선택) | `anchor_tx_id`, `related_tx_id`, `rank`, `score`, `method` |
 | `model_card_<model_run_id>.json` | 모델명, 학습 기간, 데이터 버전, Val 지표, 생성 시각, 커밋 해시 |
@@ -26,6 +26,7 @@
 
 - `model_run_id` 규칙 [추천안]: `<모델>-<특성>-<프로필>-s<시드>` 예: `lgbm-relhist-common_v1-s42`.
 - 서비스용 점수 날짜: 재생 대상일(9/7~10). 점수 파일에 `true_label` · `split` · `pattern_id` · `group_id` 금지.
+- BE 문서 기준(`docs/API.md` v2.1, PR #13 검토 중): `related[].row.rank`는 항상 `null`, mock에서 `cluster_id`는 `null`, `GET /metrics`는 Task 6d 예정(아직 구현 안 됨).
 - **조치 필요(양대천)**: AI 쪽 서비스 샘플(`service_sample_val0907`)은 v2.1 이전 열 이름(`score_raw`, `from_account` 등)이다 → 위 형식으로 다시 만든다.
 
 ## 2. BE → RAG: CaseFacts [추천안 D-I3, 이성진 · 이재혁 동의 요청]
@@ -46,10 +47,17 @@
 - `criteria`[{`id`, `text`, `refs`}]: CaseFacts에서 `met: true`인 기준만
 - `citations`[{`doc_id`, `article`, `purpose`, `quote`}]: 지식베이스 등록 문서만. 해외 자료(FATF · FFIEC)는 국내 법적 근거로 쓰지 않고 원문 인용 금지(요약 + 링크)
 - `missing_info`[], `additional_checks`[]: 확인 못 한 정보, 담당자가 더 볼 것
-- `suggested_opinion`: `priority_report` | `investigate` (AI는 `exclude`를 제안하지 않는다. 제외는 담당자만)
+- `ai_recommendation`: `recommend_priority_review`(우선 검토 권고) | `recommend_investigation`(추가 조사 권고). **AI 권고일 뿐 담당자 결정이 아니다.** 담당자 결정은 BE `POST /api/reviews`의 `opinion`(`priority_report` · `investigate` · `exclude`)에만 저장한다. AI는 제외를 권고하지 않는다. 화면에서는 "AI 권고"로 표시하고 담당자 의견 선택 칸에 미리 채우지 않는다
 - `generator`: 모델 ID · 프롬프트 버전 · 지식베이스 버전
 - 검증 결과: `{ok, issues[{code, where, message, severity}]}`. 오류 코드는 AI 저장소 `feat/review-validator`의 `docs/review_validator.md` 표.
 - **검증 실패 처리 [추천안]**: `severity=error`가 있는 문장은 화면 · 보고서에 내보내지 않고 "검증 실패" 표시, 사실 문장 전체가 실패하면 CaseFacts 기반 템플릿 문장으로 대체.
+
+### 3-1. 생성 모델 [추천안 D-F2 · 비용 미승인]
+
+- 추천: Claude Sonnet 5.5(`claude-sonnet-5-5`). 공식 문서(12/9 확인): 입력 $2 · 출력 $10 / 100만 토큰, 배치 처리 절반, JSON 스키마 구조화 출력(`output_config.format`) 지원.
+- 1회 토큰 추정: 입력 8~12K(지시문 · 스키마 2K + CaseFacts 2~3K + 검색 조각 4~6K) · 출력 1.5~2K → 1회 약 $0.03~0.045.
+- 호출 수 추정: 심사 평가 사례 30건 × 비교 3종(LLM 단독 · 검색 RAG 2종 중 대표) + 보고서 30건 × 2종(LLM · RAG) + 개발 · 재시도 → 약 300회, **약 $9~13**. 비용 상한 USD 20은 제안이며 사용자 승인 전에는 유료 호출을 하지 않는다.
+- 대안(비교용 기록만): Claude Haiku 5.5(`claude-haiku-5-5`, 입력 $0.10 · 출력 $0.50, 10만 토큰 이하 기준)는 같은 300회 약 $0.5 미만. 한국어 법령 인용 품질을 S/R 평가에서 확인하기 전에는 추천하지 않는다.
 
 ## 4. 심사 → 보고: 보고서 초안 [추천안 D-I5]
 
@@ -69,7 +77,7 @@
 | 메서드 · 경로 | 응답 | 상태 · 오류 |
 |---|---|---|
 | `GET /api/transactions/{tx_id}/case-facts` | CaseFacts | 안 보이는 거래 404 |
-| `POST /api/transactions/{tx_id}/review-assist` | `{status, opinion, validation, generated_at, as_of}` | `status`: `pending` · `ready` · `failed` · `blocked`(검증 실패), 생성 불가 503 |
+| `POST /api/transactions/{tx_id}/review-assist` | `{status, ai_assist, validation, generated_at, as_of}` (`ai_assist` = 심사 의견 JSON) | `status`: `pending` · `ready` · `failed` · `blocked`(검증 실패), 생성 불가 503 |
 | `GET /api/transactions/{tx_id}/review-assist` | 가장 최근 결과 | 없으면 404 |
 | `POST /api/reports` `{tx_id}` | ReportDraft v1, 201 | 의견 없는 거래 409 |
 | `PUT /api/reports/{report_id}` | 새 버전 ReportDraft | 작성자 = 검토자 422 |

@@ -12,7 +12,7 @@
     "citations",
     "missing_info",
     "additional_checks",
-    "suggested_opinion",
+    "ai_recommendation",
     "generator"
   ],
   "properties": {
@@ -131,10 +131,11 @@
         "type": "string"
       }
     },
-    "suggested_opinion": {
+    "ai_recommendation": {
+      "description": "AI 권고. 담당자 결정(BE reviews.opinion)이 아님",
       "enum": [
-        "priority_report",
-        "investigate"
+        "recommend_priority_review",
+        "recommend_investigation"
       ]
     },
     "generator": {

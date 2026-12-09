@@ -14,7 +14,8 @@ checks = {
     "CaseFacts 예시 통과": ok("case_facts.schema.json", cf),
     "심사 의견 예시 통과": ok("review_opinion.schema.json", op),
     "CaseFacts 에 정답 라벨 금지": not ok("case_facts.schema.json", {**cf, "is_laundering": 1}),
-    "AI 는 exclude 제안 금지": not ok("review_opinion.schema.json", {**op, "suggested_opinion": "exclude"}),
+    "AI 권고에 담당자 결정 값(exclude) 금지": not ok("review_opinion.schema.json", {**op, "ai_recommendation": "exclude"}),
+    "AI 권고에 담당자 결정 값(priority_report) 금지": not ok("review_opinion.schema.json", {**op, "ai_recommendation": "priority_report"}),
     "잘못된 값 주소 금지": not ok("review_opinion.schema.json", {**op, "facts": [{"text": "x", "refs": ["amount"]}]}),
     "계좌 ID 는 은행:계좌": not ok("transaction.schema.json", {**cf["target"], "sender": "8000A1"}),
 }

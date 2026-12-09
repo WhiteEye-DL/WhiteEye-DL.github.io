@@ -60,7 +60,7 @@
   "additional_checks": [
     "받는 계좌의 이후 거래를 확인하세요."
   ],
-  "suggested_opinion": "investigate",
+  "ai_recommendation": "recommend_investigation",
   "generator": {
     "model": "(결정 전)",
     "prompt_version": "p0",

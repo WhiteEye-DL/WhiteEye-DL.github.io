@@ -1,4 +1,4 @@
-# DATA_SPEC — 공통 데이터 명세 (v0.1 · 검토안)
+# DATA_SPEC — 공통 데이터 명세 (v0.2 · 검토안)
 
 > 데이터 명세서(12/14 제출, 이재혁 주 담당)의 기준 자료. 공통 코드: AI 저장소 `feat/common-data-eval` 브랜치.
 
@@ -52,7 +52,7 @@
 
 ### 5-1. 공유 패키지 `WhiteEye_data_HI-Small-892825fe-bdbf752d/` (789MB)
 
-PM 로컬 `C:\WhiteEye-DL\_workspace\share\WhiteEye_data_HI-Small-892825fe-bdbf752d\` (원본 폴더의 하드링크라 디스크 추가 사용 없음). **Drive 업로드는 보류 중**(D-B2 동의 후 1벌만).
+PM 로컬 `C:\WhiteEye-DL\_workspace\share\WhiteEye_data_HI-Small-892825fe-bdbf752d\` (원본 폴더의 하드링크라 디스크 추가 사용 없음, 약 790MB). Drive 업로드는 PM이 1벌만 올린다(D-B2, §8). `data_manifest.json`의 로컬 경로는 `<DATA_ROOT>`로 바꿔 두었다.
 
 | 파일 | 크기 | 행 × 열 | 라벨 | 용도 · 필요한 사람 |
 |---|---|---|---|---|
@@ -87,7 +87,7 @@ PM 로컬 `C:\WhiteEye-DL\_workspace\share\WhiteEye_data_HI-Small-892825fe-bdbf7
 | 이재혁 `experiment_20261208` | 코드만(원본 CSV를 직접 읽음) | 데이터 중복 없음 |
 | Drive 다른 곳 · 공유 문서함 | `HI-Small` · `parquet` 검색 결과 위 xlsx 외 없음 | — |
 
-**권장 공유 방식 [추천안 D-B2]**: 원본은 Kaggle + 해시. 전처리는 위 패키지 **1벌만** `[1조] > 데이터 및 기타자료/`에 올리고 Colab은 바로가기로 읽는다. 모델별 파생 데이터는 공유하지 않고 **공통 코드 + 데이터 버전**으로 각자 재현한다. 버전이 바뀌면 새 폴더(버전 이름)로 올리고 이전 폴더는 지우지 않는다.
+**공유 방식 [확정 D-B2 · PM 결정]**: 원본은 Kaggle + 해시. 전처리는 위 패키지 **1벌만** `[1조] > 데이터 및 기타자료/`에 올리고 Colab은 바로가기로 읽는다. 모델별 파생 데이터는 공유하지 않고 **공통 코드 + 데이터 버전**으로 각자 재현한다. 버전이 바뀌면 새 폴더(버전 이름)로 올리고 이전 폴더는 지우지 않는다.
 
 ## 6. 특성 묶음 (모두 거래 시각보다 **엄격히 이전** 거래로 계산, 같은 분 제외)
 
@@ -124,5 +124,17 @@ sha256sum -c SHA256SUMS.txt                 # 공유 폴더 안에서 (Colab · 
 |---|---|
 | 로컬 | AI 저장소 `configs/paths.local.yaml`(커밋 금지)의 `source` · `work` · `outputs` |
 | Colab | Drive 공유 폴더를 `내 드라이브`에 바로가기 → `WHITEEYE_SOURCE_ROOT` · `WHITEEYE_WORK_ROOT`를 그 폴더로 |
+
+### 8-1. 업로드 (PM)
+
+1. 웹 Drive에서 `공유 문서함 > [1조] > 데이터 및 기타자료`를 연다.
+2. 로컬 폴더 `WhiteEye_data_HI-Small-892825fe-bdbf752d` **전체**를 끌어다 놓는다(폴더 이름 = 데이터 버전, 바꾸지 않음). 기존 `HI-Small_Trans.xlsx`는 그대로 둔다.
+3. 업로드가 끝나면 Colab에서 바로가기를 만들고 아래 확인을 돌린다. 25개 파일이 모두 `OK`이면 #05에 폴더 링크를 공유한다.
+
+```python
+from google.colab import drive; drive.mount('/content/drive')
+D = "/content/drive/MyDrive/WhiteEye_data_HI-Small-892825fe-bdbf752d"   # 바로가기 위치
+!cd "$D" && sha256sum -c SHA256SUMS.txt | grep -v ': OK$' || echo "모두 OK"
+```
 
 Colab 로딩은 합성 데이터 스모크만 확인됨(T4, 12/8). 실데이터 Colab 로딩은 Drive 업로드 후 확인한다.
