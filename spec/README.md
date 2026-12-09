@@ -1,0 +1,25 @@
+# WhiteEye 공통 개발 기준 (spec v0.1 · 2026-12-09 · 검토안)
+
+팀원과 각자의 코딩 AI(Claude Code · Codex 등)가 **같은 기준**으로 개발하기 위한 문서 묶음입니다.
+Notion · Slack · 다른 문서와 내용이 다르면 **이 폴더가 기준**입니다. 바꿀 때는 [DECISIONS.md](DECISIONS.md)에 먼저 적고 버전을 올립니다.
+
+| 순서 | 문서 | 무엇을 정하나 | 누가 주로 읽나 |
+|---|---|---|---|
+| 1 | [AGENTS.md](AGENTS.md) | 코딩 AI 공통 작업 지침 (먼저 읽을 것 · 금지 · 재량) | 모두 · 모든 AI |
+| 2 | [PROJECT_SPEC.md](PROJECT_SPEC.md) | 목표 · 흐름 · 필수 기능 · 역할 · 일정 · 완료 기준 · 범위 밖 | 모두 |
+| 3 | [DECISIONS.md](DECISIONS.md) | 결정 목록과 상태(확정 / 추천안 / 재량 / 조건부 / 보류) | 모두 |
+| 4 | [DATA_SPEC.md](DATA_SPEC.md) | 원본 · 전처리 데이터, ID · 시각, 특성, 분할, 누수 규칙, 공유 · 검증 | AI · BE |
+| 5 | [EXPERIMENT_SPEC.md](EXPERIMENT_SPEC.md) | 연구 질문, D01~D08 · I01~I06, 평가기, 기록, RAG 평가 | AI · RAG |
+| 6 | [INTERFACE_SPEC.md](INTERFACE_SPEC.md) + [schemas/](schemas/) | AI→BE, BE→RAG(CaseFacts), RAG→검증기, 심사→보고, BE→FE | BE · FE · RAG · AI |
+
+- 상태 표기: **[확정]** 합의 · 구현 근거 있음 / **[추천안]** 동의 요청 중 / **[재량]** 담당자가 정함 / **[조건부]** / **[보류]**
+- 각 저장소의 `AGENTS.md` · `CLAUDE.md`는 이 폴더를 가리키고, 저장소 고유 규칙만 더합니다(규칙을 복사하지 않음).
+- 웹에서 읽기: `https://github.com/WhiteEye-DL/WhiteEye-DL.github.io/tree/main/spec`
+  (병합 전에는 브랜치 `docs/common-spec`)
+- 이전 기획서(v0.3~v0.5), 회의 안건, 각자 로드맵은 **과거 기록**입니다. 내용이 다르면 이 폴더를 따릅니다.
+
+## 버전
+
+| 버전 | 날짜 | 내용 |
+|---|---|---|
+| v0.1 | 2026-12-09 | 첫 검토안. 기획서 v0.5 · BE API v2.1 · 이재혁 로드맵 v0.13 · 12/9 Slack 답변 · AI 브랜치 2개를 대조해 작성 (양대천, Claude Code 초안) |

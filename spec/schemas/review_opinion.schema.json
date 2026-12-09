@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whiteeye-dl.github.io/spec/schemas/review_opinion.schema.json",
+  "title": "RAG 심사 의견(검증기 입력)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "facts",
+    "inferences",
+    "criteria",
+    "citations",
+    "missing_info",
+    "additional_checks",
+    "suggested_opinion",
+    "generator"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "refs"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(tx:[0-9]+\\.[a-z_]+|agg:[a-z0-9_]+|crit:[1-9]\\.[a-z0-9_]+)$"
+            }
+          }
+        }
+      }
+    },
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "basis_refs"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "basis_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(tx:[0-9]+\\.[a-z_]+|agg:[a-z0-9_]+|crit:[1-9]\\.[a-z0-9_]+)$"
+            }
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "text": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(tx:[0-9]+\\.[a-z_]+|agg:[a-z0-9_]+|crit:[1-9]\\.[a-z0-9_]+)$"
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doc_id",
+          "purpose"
+        ],
+        "properties": {
+          "doc_id": {
+            "type": "string"
+          },
+          "article": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "missing_info": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "additional_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "suggested_opinion": {
+      "enum": [
+        "priority_report",
+        "investigate"
+      ]
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "model",
+        "prompt_version",
+        "kb_version"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "prompt_version": {
+          "type": "string"
+        },
+        "kb_version": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

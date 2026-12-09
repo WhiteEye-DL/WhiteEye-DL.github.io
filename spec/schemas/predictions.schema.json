@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whiteeye-dl.github.io/spec/schemas/predictions.schema.json",
+  "title": "외부 모델 Val 예측 파일(한 행)",
+  "description": "parquet/csv 한 행. Val 965,524행 모두, tx_id 중복 금지. Test 행 금지.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tx_id",
+    "score"
+  ],
+  "properties": {
+    "tx_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "score": {
+      "type": "number",
+      "description": "raw score, 클수록 위험"
+    }
+  }
+}
