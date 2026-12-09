@@ -37,8 +37,8 @@
 | D-G2 | 담당자 재량: 공통 계약을 안 바꾸는 내부 구조 · 하이퍼파라미터 · 라이브러리 · 테스트 · 리팩터링 · 범위 안 UI | 기다림 없이 개발 | 전원 | 추천안 | 동의 요청 | v0.1 | 12/9 |
 | D-I1 | 계좌 ID 형식 `<은행 ID>:<계좌>` | 계좌번호 중복 8건 | AI · BE · FE | 추천안 | API v2 "AI 저장소 공통 규칙" 문구는 있으나 예시 형식이 다름 → 이성진 확인 | — | 12/9 |
 | D-I2 | 시각 4종(feature_time · tx_time · visible_until · generated_at) 정의 | 미래 정보 혼입 방지 | AI · BE · RAG | 추천안 | INTERFACE §0 | — | 12/9 |
-| D-I3 | CaseFacts 구조(schemas/case_facts) | RAG 입력 일치 | BE · RAG | 추천안 | 이성진 · 이재혁 동의 요청 | — | 12/9 |
-| D-I4 | RAG 심사 의견 JSON(schemas/review_opinion), 사실 · 추론 분리, 값 주소 필수. AI 추천은 `ai_recommendation`(우선 검토 권고 / 추가 조사 권고)으로, 담당자 결정 `opinion`과 이름 · 화면을 분리 | 검증기 연동, AI 추천이 담당자 결정으로 오해되지 않게 | RAG · AI · BE · FE | 추천안 | 이재혁 동의 요청 중(16:30). v0.2에서 필드 이름 `suggested_opinion` → `ai_recommendation` | v0.2 | 12/9 |
+| D-I3 | CaseFacts 구조(schemas/case_facts) | RAG 입력 일치 | BE · RAG | 추천안 | 이재혁 :white_check_mark:(RAG 쪽 — 이재혁 #06 13:23 RAG 점검 스레드 "D-I3(CaseFacts)·D-I4(심사 의견) 형식은 동의합니다."). 이성진(BE 생성) 확인 전이라 확정 아님 | v0.4 | 12/9 |
+| D-I4 | RAG 심사 의견 JSON(schemas/review_opinion), 사실 · 추론 분리, 값 주소 필수. AI 추천은 `ai_recommendation`(우선 검토 권고 / 추가 조사 권고)으로, 담당자 결정 `opinion`과 이름 · 화면을 분리 | 검증기 연동, AI 추천이 담당자 결정으로 오해되지 않게 | RAG · AI · BE · FE | **확정** | 요청 대상 이재혁 :white_check_mark:(이재혁 #06 13:23 RAG 점검 스레드 "D-I3(CaseFacts)·D-I4(심사 의견) 형식은 동의합니다."). v0.2에서 필드 이름 `suggested_opinion` → `ai_recommendation`. 검증기가 두 형식(구 `opinion` · 신 `ai_recommendation`)을 모두 읽음(AI `feat/review-validator` def7e49). BE 저장 필드는 이성진 연동 때 맞춤 | v0.4 | 12/9 |
 | D-I5 | 보고서 초안 · 버전 구조(schemas/report_draft), 작성자 ≠ 검토자 | 이력 · 규정 | BE · FE | 추천안 | 김성진 :white_check_mark:(#05 11:25 요청, 12/9 — FE). 이성진(BE 저장) 확인 전 | — | 12/9 |
 | D-I6 | 검증 실패 문장은 숨기고 경고, 전부 실패하면 템플릿 문장 | 잘못된 수치 노출 방지 | FE · RAG | **확정** | 김성진 :white_check_mark:(#05 11:25 요청, 12/9 — 요청 대상은 김성진). 검증기 · 템플릿 대체는 양대천 담당(D-E1) | v0.3 | 12/9 |
 | D-I7 | 국내 법령 인용 `doc_id` = 지식베이스 조각 ID(`FTRA_Rep-제3조-1` 형식), 조 · 인용문은 조각 원문과 대조, 법령명 · 시행일은 `laws.jsonl`에서 표시(INTERFACE §3) | 검색 결과 ID를 그대로 인용에 써서 변환 오류 방지 | RAG · AI · FE | **확정** | 이재혁 ID 형식(#05 13:05) → 검증기 · 스키마를 그 형식에 맞춤(AI `feat/review-validator` 335e1db) | v0.3 | 12/9 |
@@ -49,7 +49,7 @@
 
 | 대상 | 요청한 항목 | 답(12/9 13시 기준) |
 |---|---|---|
-| 이재혁 | D-B1, D-C2, D-D3, D-I4, D-F2 | 답 없음. D-F2는 PM 결정으로 바뀌어(v0.3) 요청에서 빠짐. 별도 요청한 D-H1은 :white_check_mark: → 확정(A안) |
+| 이재혁 | D-B1, D-C2, D-D3, D-I4, D-F2 | D-I3 · D-I4 :white_check_mark:(#06 13:23) → D-I4 확정, D-I3은 이성진 확인 전. D-B1 · D-C2 · D-D3은 답 없음(동의로 보지 않음). D-F2는 PM 결정으로 바뀌어(v0.3) 요청에서 빠짐. 별도 요청한 D-H1은 :white_check_mark: → 확정(A안) |
 | 전종문 | D-B1, D-C1 | **확인** → 둘 다 확정. 탐지 소문항 · 업무 지정 요청 → D-C4 · D-E2 |
 | 이성진 | D-D2, D-D3, D-F1, D-I1, D-I3 | 답 없음 |
 | 김성진 | D-I5, D-I6 | :white_check_mark: → D-I6 확정, D-I5는 FE 동의(BE 확인 전) |
@@ -78,3 +78,4 @@ Slack 요청에 넣지 않은 추천안: D-A1 · D-A2 · D-E1(RAG · 그래프 �
 | v0.1 | 2026-12-09 | 첫 정리(양대천, Claude Code 초안) |
 | v0.2 | 2026-12-09 | RAG 병행 일정(D-H1) · 심사 · 보고 역할 구체화(D-E1) 추가. 전종문 확인 반영(D-B1 · D-C1 확정), 탐지 소문항 3개(D-C4) · 전종문 업무 순서(D-E2) 추가, D-C2 지표 우선순위, D-C3 라벨 도착 시점 조건, D-B2 PM 결정, D-F2 비용 재계산, AI 추천 필드 분리(D-I4), Slack 요청 대응표 |
 | v0.3 | 2026-12-09 | 생성 모델 방침 확정(D-F2: 개발은 Claude Code 하위 에이전트 · 유료 API 없음 · 생성기 인터페이스 추상화, Sonnet · USD 20 제안 철회), D-H1 확정(이재혁 동의), D-I6 확정 · D-I5 FE 동의(김성진), 심사 의견 `generator.mode` 추가, 응답 표 갱신, 법령 인용 조각 ID(D-I7) · RAG 평가셋 버전 관리(D-H2) |
+| v0.4 | 2026-12-09 | 이재혁 동의 반영(#06 13:23): D-I4 심사 의견 형식 확정, D-I3 CaseFacts는 RAG 쪽 동의만(이성진 확인 전). 김성진 D-I5는 FE 확인 그대로(BE 확인 전) |
