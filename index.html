@@ -311,7 +311,7 @@
     <a href="https://whiteeye-dl.github.io/?role=data#roles" target="_blank" rel="noopener">데이터</a>
     <a href="https://whiteeye-dl.github.io/?role=base#roles" target="_blank" rel="noopener">PM·공통 평가</a>
     <a href="https://whiteeye-dl.github.io/?role=gnn#roles" target="_blank" rel="noopener">GNN</a>
-    <a href="https://whiteeye-dl.github.io/?role=service#roles" target="_blank" rel="noopener">백엔드·운영</a>
+    <a href="https://whiteeye-dl.github.io/?role=service#roles" target="_blank" rel="noopener">풀스택·운영</a>
     <a href="https://whiteeye-dl.github.io/?role=fe#roles" target="_blank" rel="noopener">프론트엔드</a>
     <span class="sep"></span>
     <a href="https://github.com/WhiteEye-DL" target="_blank" rel="noopener">GitHub</a>
@@ -387,7 +387,7 @@
       <button class="role" data-role="data" aria-pressed="false"><span class="e">🗃️</span>데이터 · 금융 분석</button>
       <button class="role" data-role="base" aria-pressed="false"><span class="e">📐</span>PM · 공통 평가</button>
       <button class="role" data-role="gnn" aria-pressed="false"><span class="e">🕸️</span>그래프 딥러닝</button>
-      <button class="role" data-role="service" aria-pressed="false"><span class="e">⚙️</span>백엔드 · 운영</button>
+      <button class="role" data-role="service" aria-pressed="false"><span class="e">⚙️</span>풀스택 · 운영</button>
       <button class="role" data-role="fe" aria-pressed="false"><span class="e">🖥️</span>프론트엔드 · 심사 UX</button>
     </div>
     <div class="card role-detail" id="roleDetail" aria-live="polite"><h3></h3><p></p></div>
@@ -488,7 +488,7 @@
         <p>Kafka 과거 거래 재생 · 상위 K 목록 · 관련 거래 · 의견 API</p>
         <div class="stack"><span class="tag">FastAPI</span><span class="tag">Kafka</span></div>
       </a>
-      <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_FE" data-roles="fe">
+      <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_FE" data-roles="service fe">
         <div class="head"><span class="ico">🎨</span><span class="nm">WhiteEye-DL_FE</span><span class="mine">내 일</span></div>
         <p>가짜 데이터 기반 React 시안 · 오늘 검토 · 관계망</p>
         <div class="stack"><span class="tag">React + TypeScript</span><span class="tag">Vite</span></div>
@@ -568,7 +568,7 @@
     data:    ["🗃️ 데이터 · 금융 분석", "합성 거래 데이터 검증, 금융 도메인 해석, 모의 규칙과 심사 기준을 정리해요."],
     base:    ["📐 PM · 공통 평가", "공통 데이터 · 평가 기준을 관리하고 기준 모델과 정형 딥러닝을 비교해요."],
     gnn:     ["🕸️ 그래프 딥러닝", "거래 관계와 시간을 활용하는 모델, 학습 불균형과 미탐 사례를 살펴봐요."],
-    service: ["⚙️ 백엔드 · 운영", "Kafka 과거 거래 재생, 검토 목록 · 관련 거래 · 의견 API와 운영 환경을 맡아요."],
+    service: ["⚙️ 풀스택 · 운영", "거래 흐름 화면과 API 연결, Kafka 과거 거래 재생, 검토 API와 운영 환경을 맡아요."],
     fe:      ["🖥️ 프론트엔드 · 심사 UX", "오늘 검토, 거래 상세 · 2D 관계망, 의견 화면을 React로 만들어요."]
   };
   const buttons = document.querySelectorAll(".role");
