@@ -297,7 +297,7 @@
     <span class="e-chip hot" id="eNext"></span>
     <a class="e-open" href="https://whiteeye-dl.github.io/" target="_blank" rel="noopener">전체 안내 보기 ↗</a>
   </div>
-  <div class="e-q"><b>핵심 질문</b>같은 수의 거래를 검토할 때, 계좌 관계와 거래 이력을 활용하면 더 많은 자금세탁 라벨 거래를 찾을 수 있을까?</div>
+  <div class="e-q"><b>핵심 질문</b>같은 일별 검토 건수에서 계좌 관계와 거래 이력을 활용하면 더 많은 자금세탁 라벨 거래를 찾을 수 있을까?</div>
   <div class="e-line">
     <div class="e-st" data-s="2026-12-08" data-e="2026-12-09"><div class="d">12/8 ~ 12/9</div><h3><i>0</i>준비</h3><p>주제 · 역할 분담 · 기획서</p><span class="due hot">12/9 18:00 기획서</span></div>
     <div class="e-st" data-s="2026-12-10" data-e="2026-12-10"><div class="d">12/10</div><h3><i>1</i>데이터 검증</h3><p>로딩 · 품질 점검 · GPU 테스트</p></div>
@@ -316,7 +316,7 @@
     <span class="sep"></span>
     <a href="https://github.com/WhiteEye-DL" target="_blank" rel="noopener">GitHub</a>
     <a href="https://github.com/WhiteEye-DL/WhiteEye-DL_AI/blob/main/experiments/README.md" target="_blank" rel="noopener">실험 기록표</a>
-    <a href="https://whiteeye-dl.github.io/demo/" target="_blank" rel="noopener">초기 가짜 데이터 데모</a>
+    <a href="https://whiteeye-dl.github.io/demo/" target="_blank" rel="noopener">초기 데모</a>
     <a href="https://whiteeye-six.vercel.app/" target="_blank" rel="noopener" style="background:var(--ink);color:#fff;border-color:var(--ink)">모니터링 시안 ↗</a>
   </div>
 </div>
@@ -331,11 +331,11 @@
       <p class="when">📅 2026.12.8(화) ~ 12.18(금) <span>· 평일 9일 · 12/18 발표</span></p>
       <div class="q">
         <b>핵심 질문</b>
-        <p>같은 수의 거래를 검토할 때, 계좌 관계와 거래 이력을 활용하면 더 많은 자금세탁 라벨 거래를 찾을 수 있을까?</p>
+        <p>같은 일별 검토 건수에서 계좌 관계와 거래 이력을 활용하면 더 많은 자금세탁 라벨 거래를 찾을 수 있을까?</p>
       </div>
       <div class="links">
         <a href="https://whiteeye-six.vercel.app/">▶ 모니터링 시안</a>
-        <a href="demo/">초기 가짜 데이터 데모</a>
+        <a href="demo/">초기 데모</a>
         <a href="https://github.com/WhiteEye-DL">🐙 GitHub 조직</a>
         <a href="https://github.com/WhiteEye-DL/WhiteEye-DL_AI">🧪 AI</a>
         <a href="https://github.com/WhiteEye-DL/WhiteEye-DL_BE">⚙️ BE</a>
@@ -364,18 +364,18 @@
   <!-- 01 -->
   <section id="overview">
     <div class="sec-head"><span class="no">01</span><h2>한눈에 보기</h2></div>
-    <p class="sec-sub">IBM AMLworld 합성 거래로 모델을 비교하고, 사전에 계산한 점수를 과거 거래 재생 시연에 사용합니다.</p>
+    <p class="sec-sub">모델 비교에는 IBM AMLworld 합성 거래를 사용합니다. 과거 거래 재생 시연은 사전 계산한 점수를 사용하며, 현재 배포된 화면은 예시 데이터로 동작합니다.</p>
     <div class="flow">
       <div class="card step"><div class="ico">💳</div><h3>거래 데이터</h3><p>송수신 계좌 · 금액 · 시점 · 통화 · 방식</p></div>
       <div class="card step"><div class="ico">🕸️</div><h3>모델 비교</h3><p>거래 특성 · 계좌 이력 · 관계 정보의 효과 비교</p></div>
       <div class="card step"><div class="ico">🎯</div><h3>위험도 산출</h3><p>사전 계산한 거래별 점수와 당일 위험도 순위</p></div>
       <div class="card step last"><div class="ico">🧑‍💼</div><h3>심사 지원</h3><p>상위 K건 검토 · 관련 거래 확인 · 의견 저장</p></div>
     </div>
-    <p class="sec-sub"><b>개발 현황</b> · BE 재생·Kafka·API 구현 완료 · FE 가짜 데이터 시안 배포, API 연결 준비 · AI 공통 평가 환경 작업 중</p>
+    <p class="sec-sub"><b>개발 현황</b> · BE 과거 거래 재생·Kafka·API 구현 · FE 예시 데이터 시안 배포, BE API 연동 준비 중 · AI 공통 평가 환경 개발 중</p>
     <div class="facts">
       <div class="card"><div class="lab">메인 데이터</div><div class="val">IBM AMLworld HI-Small<small>합성 거래 약 508만 건 · 거래별 자금세탁 라벨</small></div></div>
       <div class="card"><div class="lab">정확도 함정</div><div class="val">정상 99.9% · 자금세탁 0.1%<small>전부 정상이라 해도 정확도 99.9%라서 안 씁니다</small></div><div class="imb"><i></i></div></div>
-      <div class="card"><div class="lab">성과 지표</div><div class="val">PR-AUC · Recall@K<small>상위 K건을 검토했을 때 몇 건을 잡았나</small></div></div>
+      <div class="card"><div class="lab">성과 지표</div><div class="val">평균 정밀도(AP) · 일별 Recall@K<small>일별 Recall@K는 상위 K건에서 찾은 라벨 거래의 비율이에요.</small></div></div>
     </div>
   </section>
 
@@ -490,7 +490,7 @@
       </a>
       <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_FE" data-roles="service fe">
         <div class="head"><span class="ico">🎨</span><span class="nm">WhiteEye-DL_FE</span><span class="mine">내 일</span></div>
-        <p>가짜 데이터 기반 React 시안 · 오늘 검토 · 관계망</p>
+        <p>예시 데이터 기반 React·TypeScript 시안 · 오늘 검토 · 2D 관계망</p>
         <div class="stack"><span class="tag">React + TypeScript</span><span class="tag">Vite</span></div>
       </a>
     </div>
@@ -606,8 +606,10 @@
     const nx=DUE.find(d=>new Date(d[0]+"+09:00")>now), el=document.getElementById("eNext");
     if(el){
       if(!nx){el.textContent="🎉 프로젝트 종료";return}
-      const t=new Date(nx[0]+"+09:00"), dd=Math.ceil((new Date(nx[0].slice(0,10)+"T00:00+09:00")-new Date(kst+"T00:00+09:00"))/864e5);
-      el.innerHTML=`다음 마감 · ${t.getMonth()+1}/${t.getDate()} ${nx[1]} <b>${dd<=0?"D-DAY":"D-"+dd}</b>`;
+      const dueDay = nx[0].slice(0, 10);
+      const [, month, date] = dueDay.split("-").map(Number);
+      const dd = (new Date(dueDay + "T00:00+09:00") - new Date(kst + "T00:00+09:00")) / 864e5;
+      el.innerHTML = `다음 마감 · ${month}/${date} ${nx[1]} <b>${dd <= 0 ? "D-DAY" : "D-" + dd}</b>`;
     }
   })();
 </script>
