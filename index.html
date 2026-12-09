@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WhiteEye · 프로젝트 안내</title>
-<meta name="description" content="시계열 그래프 딥러닝 기반 이상금융거래 탐지 및 심사 최적화 AI — WhiteEye-DL 팀 프로젝트 안내">
+<meta name="description" content="계좌 간 관계와 시간 정보를 반영한 이상금융거래 탐지 및 심사 지원 · WhiteEye 프로젝트 안내">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WhiteEye · 프로젝트 안내">
-<meta property="og:description" content="2026.12.8 ~ 12.18 · 시계열 그래프 딥러닝으로 자금세탁 의심거래를 먼저 골라 주는 AI — 역할을 누르면 내 일만 보여요">
+<meta property="og:description" content="2026.12.8 ~ 12.18 · 위험도 상위 거래 검토와 과거 거래 재생 시연 · WhiteEye 팀 프로젝트">
 <meta property="og:image" content="https://whiteeye-dl.github.io/og.png">
 <meta property="og:url" content="https://whiteeye-dl.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -297,7 +297,7 @@
     <span class="e-chip hot" id="eNext"></span>
     <a class="e-open" href="https://whiteeye-dl.github.io/" target="_blank" rel="noopener">전체 안내 보기 ↗</a>
   </div>
-  <div class="e-q"><b>핵심 질문</b>같은 수의 거래를 검토할 때, 그래프 딥러닝은 그래프 통계를 넣은 머신러닝보다 더 많은 자금세탁 거래를 찾아낼까?</div>
+  <div class="e-q"><b>핵심 질문</b>같은 수의 거래를 검토할 때, 계좌 관계와 거래 이력을 활용하면 더 많은 자금세탁 라벨 거래를 찾을 수 있을까?</div>
   <div class="e-line">
     <div class="e-st" data-s="2026-12-08" data-e="2026-12-09"><div class="d">12/8 ~ 12/9</div><h3><i>0</i>준비</h3><p>주제 · 역할 분담 · 기획서</p><span class="due hot">12/9 18:00 기획서</span></div>
     <div class="e-st" data-s="2026-12-10" data-e="2026-12-10"><div class="d">12/10</div><h3><i>1</i>데이터 검증</h3><p>로딩 · 품질 점검 · GPU 테스트</p></div>
@@ -309,16 +309,15 @@
   <div class="e-bot">
     <span class="lab">내 역할 →</span>
     <a href="https://whiteeye-dl.github.io/?role=data#roles" target="_blank" rel="noopener">데이터</a>
-    <a href="https://whiteeye-dl.github.io/?role=base#roles" target="_blank" rel="noopener">기준모델·평가</a>
+    <a href="https://whiteeye-dl.github.io/?role=base#roles" target="_blank" rel="noopener">PM·공통 평가</a>
     <a href="https://whiteeye-dl.github.io/?role=gnn#roles" target="_blank" rel="noopener">GNN</a>
-    <a href="https://whiteeye-dl.github.io/?role=temporal#roles" target="_blank" rel="noopener">시간모델</a>
-    <a href="https://whiteeye-dl.github.io/?role=service#roles" target="_blank" rel="noopener">서비스</a>
-    <a href="https://whiteeye-dl.github.io/?role=xai#roles" target="_blank" rel="noopener">XAI</a>
+    <a href="https://whiteeye-dl.github.io/?role=service#roles" target="_blank" rel="noopener">백엔드·운영</a>
+    <a href="https://whiteeye-dl.github.io/?role=fe#roles" target="_blank" rel="noopener">프론트엔드</a>
     <span class="sep"></span>
     <a href="https://github.com/WhiteEye-DL" target="_blank" rel="noopener">GitHub</a>
     <a href="https://github.com/WhiteEye-DL/WhiteEye-DL_AI/blob/main/experiments/README.md" target="_blank" rel="noopener">실험 기록표</a>
-    <a href="https://whiteeye-dl.github.io/demo/" target="_blank" rel="noopener">처음 데모</a>
-    <a href="https://whiteeye-six.vercel.app/" target="_blank" rel="noopener" style="background:var(--ink);color:#fff;border-color:var(--ink)">모니터링 화면 ↗</a>
+    <a href="https://whiteeye-dl.github.io/demo/" target="_blank" rel="noopener">초기 가짜 데이터 데모</a>
+    <a href="https://whiteeye-six.vercel.app/" target="_blank" rel="noopener" style="background:var(--ink);color:#fff;border-color:var(--ink)">모니터링 시안 ↗</a>
   </div>
 </div>
 
@@ -326,16 +325,17 @@
   <div class="wrap">
     <img class="logo" src="logo.svg" alt="WhiteEye 백안 까마귀 로고">
     <div>
-      <div class="kicker">TEMPORAL GRAPH LEARNING · AML</div>
+      <div class="kicker">거래 위험도 · 심사 지원</div>
       <h1>White<span>Eye</span><small>프로젝트 안내</small></h1>
-      <p class="lead">계좌 사이의 돈 흐름을 그래프로 보고 시간에 따라 바뀌는 관계를 학습해, 담당자가 <b>먼저 봐야 할 자금세탁 의심거래</b>를 골라 주는 AI를 만듭니다.</p>
+      <p class="lead">계좌 간 거래 관계와 시간 정보를 이용해 <b>먼저 검토할 의심거래</b>를 고르는 모델을 비교합니다. 담당자는 관련 거래를 확인하고 의견과 사유를 남길 수 있어요.</p>
       <p class="when">📅 2026.12.8(화) ~ 12.18(금) <span>· 평일 9일 · 12/18 발표</span></p>
       <div class="q">
         <b>핵심 질문</b>
-        <p>같은 수의 거래를 검토할 때, 그래프 딥러닝은 그래프 통계를 포함한 기존 머신러닝보다 더 많은 자금세탁 거래를 찾아낼 수 있을까?</p>
+        <p>같은 수의 거래를 검토할 때, 계좌 관계와 거래 이력을 활용하면 더 많은 자금세탁 라벨 거래를 찾을 수 있을까?</p>
       </div>
       <div class="links">
-        <a href="demo/">▶ 데모 써 보기</a>
+        <a href="https://whiteeye-six.vercel.app/">▶ 모니터링 시안</a>
+        <a href="demo/">초기 가짜 데이터 데모</a>
         <a href="https://github.com/WhiteEye-DL">🐙 GitHub 조직</a>
         <a href="https://github.com/WhiteEye-DL/WhiteEye-DL_AI">🧪 AI</a>
         <a href="https://github.com/WhiteEye-DL/WhiteEye-DL_BE">⚙️ BE</a>
@@ -354,7 +354,7 @@
     <a href="#experiments">비교 실험</a>
     <a href="#repos">저장소</a>
     <a href="#rules">같이 일하는 법</a>
-    <a href="#decide">첫 회의</a>
+    <a href="#decide">연동 확인 사항</a>
     <a href="#refs">데이터 · 참고</a>
   </div>
 </nav>
@@ -364,13 +364,14 @@
   <!-- 01 -->
   <section id="overview">
     <div class="sec-head"><span class="no">01</span><h2>한눈에 보기</h2></div>
-    <p class="sec-sub">거래를 하나씩 보지 않고, 계좌끼리 어떻게 연결되는지까지 함께 봅니다.</p>
+    <p class="sec-sub">IBM AMLworld 합성 거래로 모델을 비교하고, 사전에 계산한 점수를 과거 거래 재생 시연에 사용합니다.</p>
     <div class="flow">
       <div class="card step"><div class="ico">💳</div><h3>거래 데이터</h3><p>송수신 계좌 · 금액 · 시점 · 통화 · 방식</p></div>
-      <div class="card step"><div class="ico">🕸️</div><h3>그래프 학습</h3><p>계좌 = 노드, 거래 = 간선. 관계와 시간 변화를 학습</p></div>
-      <div class="card step"><div class="ico">🎯</div><h3>위험도 산출</h3><p>거래별 점수와 근거가 되는 주변 거래</p></div>
-      <div class="card step last"><div class="ico">🧑‍💼</div><h3>심사 지원</h3><p>상위 K건 심사 큐. 최종 판단은 담당자가</p></div>
+      <div class="card step"><div class="ico">🕸️</div><h3>모델 비교</h3><p>거래 특성 · 계좌 이력 · 관계 정보의 효과 비교</p></div>
+      <div class="card step"><div class="ico">🎯</div><h3>위험도 산출</h3><p>사전 계산한 거래별 점수와 당일 위험도 순위</p></div>
+      <div class="card step last"><div class="ico">🧑‍💼</div><h3>심사 지원</h3><p>상위 K건 검토 · 관련 거래 확인 · 의견 저장</p></div>
     </div>
+    <p class="sec-sub"><b>개발 현황</b> · BE 재생·Kafka·API 구현 완료 · FE 가짜 데이터 시안 배포, API 연결 준비 · AI 공통 평가 환경 작업 중</p>
     <div class="facts">
       <div class="card"><div class="lab">메인 데이터</div><div class="val">IBM AMLworld HI-Small<small>합성 거래 약 508만 건 · 거래별 자금세탁 라벨</small></div></div>
       <div class="card"><div class="lab">정확도 함정</div><div class="val">정상 99.9% · 자금세탁 0.1%<small>전부 정상이라 해도 정확도 99.9%라서 안 씁니다</small></div><div class="imb"><i></i></div></div>
@@ -383,15 +384,13 @@
     <div class="sec-head"><span class="no">02</span><h2>내 역할 고르기</h2></div>
     <p class="sec-sub">역할을 누르면 아래 단계 · 실험 · 저장소에서 <b>내가 맡는 부분만 밝게</b> 보여요. 한 번 더 누르면 전체 보기로 돌아가요.</p>
     <div class="roles" role="group" aria-label="역할">
-      <button class="role" data-role="data" aria-pressed="false"><span class="e">🗃️</span>데이터 엔지니어링</button>
-      <button class="role" data-role="base" aria-pressed="false"><span class="e">📐</span>기준 모델 · 평가</button>
-      <button class="role" data-role="gnn" aria-pressed="false"><span class="e">🕸️</span>GNN 모델</button>
-      <button class="role" data-role="temporal" aria-pressed="false"><span class="e">⏱️</span>시간 모델 · 심화</button>
-      <button class="role" data-role="service" aria-pressed="false"><span class="e">🖥️</span>서비스 · 통합</button>
-      <button class="role" data-role="xai" aria-pressed="false"><span class="e">🔍</span>XAI · 업무 효율</button>
+      <button class="role" data-role="data" aria-pressed="false"><span class="e">🗃️</span>데이터 · 금융 분석</button>
+      <button class="role" data-role="base" aria-pressed="false"><span class="e">📐</span>PM · 공통 평가</button>
+      <button class="role" data-role="gnn" aria-pressed="false"><span class="e">🕸️</span>그래프 딥러닝</button>
+      <button class="role" data-role="service" aria-pressed="false"><span class="e">⚙️</span>백엔드 · 운영</button>
+      <button class="role" data-role="fe" aria-pressed="false"><span class="e">🖥️</span>프론트엔드 · 심사 UX</button>
     </div>
     <div class="card role-detail" id="roleDetail" aria-live="polite"><h3></h3><p></p></div>
-    <p class="hint">5인 팀이면 <b>XAI · 업무 효율</b>은 따로 두지 않고, 평가 지표는 기준 모델 담당이, 근거 표시는 GNN · 서비스 담당이 나눠 맡아요.</p>
   </section>
 
   <!-- 03 -->
@@ -402,7 +401,7 @@
       <div class="card stage" data-roles="data gnn">
         <div class="top"><span class="n">1</span><span class="d">12/10</span><span class="mine">내 일</span></div>
         <h3>데이터 검증</h3>
-        <ul><li>다운로드 · 라이선스 확인</li><li>라벨 · 시간 · 계좌 ID 분석</li><li>GPU 스모크 테스트 (10만~50만 건)</li></ul>
+        <ul><li>다운로드 · 라이선스 확인</li><li>라벨 · 시간 · 계좌 ID 분석</li><li>공통 환경 GPU 스모크와 실제 데이터 학습 확인</li></ul>
         <div class="done"><b>완료 조건</b>데이터를 쓸 수 있고, GNN이 GPU에서 돈다</div>
       </div>
       <div class="card stage" data-roles="data base">
@@ -411,19 +410,19 @@
         <ul><li>시간순 분할 확정</li><li>규칙 · LightGBM · 그래프 통계 성능 기록</li><li>공통 평가 코드</li></ul>
         <div class="done"><b>완료 조건</b>모두가 같은 분할 · 같은 평가 코드로 잰다</div>
       </div>
-      <div class="card stage" data-roles="gnn temporal base">
+      <div class="card stage" data-roles="gnn base">
         <div class="top"><span class="n">3</span><span class="d">12/14–12/15</span><span class="mine">내 일</span></div>
         <h3>딥러닝 비교</h3>
-        <ul><li>GraphSAGE · GAT 학습</li><li>같은 평가셋으로 비교</li><li>시간 특성 추가 실험</li></ul>
+        <ul><li>정형·그래프 딥러닝 후보 학습</li><li>같은 평가셋으로 비교</li><li>시간 특성 추가 실험</li></ul>
         <div class="done"><b>완료 조건</b>기준선 대비 결과표 (지든 이기든)</div>
       </div>
-      <div class="card stage" data-roles="service xai">
+      <div class="card stage" data-roles="service fe">
         <div class="top"><span class="n">4</span><span class="d">12/15</span><span class="mine">내 일</span></div>
         <h3>서비스 통합</h3>
-        <ul><li>거래별 점수 API</li><li>심사 큐 · 관계망 UI</li><li>근거 거래 확인</li></ul>
-        <div class="done"><b>완료 조건</b>큐에서 거래를 골라 근거까지 볼 수 있다</div>
+        <ul><li>모델 점수·모의 규칙 파일 전달</li><li>재생 · 검토 목록 · 관계망 화면 연결</li><li>검토 의견 저장 확인</li></ul>
+        <div class="done"><b>완료 조건</b>과거 거래 재생부터 의견 저장까지 시연한다</div>
       </div>
-      <div class="card stage" data-roles="data base gnn temporal service xai">
+      <div class="card stage" data-roles="data base gnn service fe">
         <div class="top"><span class="n">5</span><span class="d">12/16–12/18</span><span class="mine">내 일</span></div>
         <h3>최종 검증 · 발표</h3>
         <ul><li>테스트 결과 · 실패 사례</li><li>한계 정리</li><li>시연 · 재현 코드</li></ul>
@@ -451,15 +450,15 @@
       <div class="rung must" data-roles="base data">
         <div class="name">LightGBM + 그래프 통계<small>이력 + 차수 · 주변 집계 등</small></div>
         <div class="bar"><i style="width:56%"></i></div>
-        <div class="why"><span class="tag must">필수</span>GNN이 꼭 이겨야 하는 상대<span class="mine">내 일</span></div>
+        <div class="why"><span class="tag must">필수</span>관계 정보를 담은 비교 기준선<span class="mine">내 일</span></div>
       </div>
       <div class="rung dl" data-roles="gnn">
-        <div class="name">GraphSAGE · GAT<small>계좌 · 거래 속성 + 주변 관계</small></div>
+        <div class="name">MEGA-PNA-lite 등<small>그래프 딥러닝 후보</small></div>
         <div class="bar"><i style="width:78%"></i></div>
         <div class="why"><span class="tag">GNN</span>관계 정보의 추가 가치<span class="mine">내 일</span></div>
       </div>
-      <div class="rung dl" data-roles="temporal">
-        <div class="name">Temporal GNN<small>거래 순서 + 관계의 시간 변화</small></div>
+      <div class="rung dl" data-roles="gnn">
+        <div class="name">시간 정보 추가 비교<small>거래 순서와 관계 변화의 효과</small></div>
         <div class="bar"><i style="width:100%"></i></div>
         <div class="why"><span class="tag opt">심화</span>시간 정보의 추가 가치<span class="mine">내 일</span></div>
       </div>
@@ -467,10 +466,10 @@
     </div>
     <div class="rqs">
       <div class="card rq" data-roles="gnn base"><div class="id">RQ1</div><h4>관계 정보의 실익</h4><p>LightGBM + 그래프 통계 vs GNN</p></div>
-      <div class="card rq" data-roles="temporal"><div class="id">RQ2</div><h4>시간 정보의 실익</h4><p>Static GNN vs 시간 정보 모델</p></div>
-      <div class="card rq" data-roles="base xai"><div class="id">RQ3</div><h4>정상 거래 오탐</h4><p>FPR · 비슷한 구조의 오탐 사례</p></div>
-      <div class="card rq" data-roles="temporal"><div class="id">RQ4 · 심화</div><h4>새로운 환경</h4><p>처음 보는 계좌 · 유형에서도 되나</p></div>
-      <div class="card rq" data-roles="xai base"><div class="id">RQ5</div><h4>심사 효율</h4><p>하루 상위 K건에서 몇 건을 잡나</p></div>
+      <div class="card rq" data-roles="gnn"><div class="id">RQ2</div><h4>시간 정보의 실익</h4><p>시간 정보 사용 여부 비교</p></div>
+      <div class="card rq" data-roles="base fe"><div class="id">RQ3</div><h4>정상 거래 오탐</h4><p>FPR · 비슷한 구조의 오탐 사례</p></div>
+      <div class="card rq" data-roles="gnn"><div class="id">RQ4 · 심화</div><h4>새로운 환경</h4><p>미학습 계좌·유형의 결과 비교</p></div>
+      <div class="card rq" data-roles="fe base"><div class="id">RQ5</div><h4>심사 효율</h4><p>하루 상위 K건에서 몇 건을 잡나</p></div>
     </div>
   </section>
 
@@ -479,19 +478,19 @@
     <div class="sec-head"><span class="no">05</span><h2>저장소</h2></div>
     <p class="sec-sub">세 곳으로 나눠 작업해요. 원본 데이터와 모델 파일은 어디에도 커밋하지 않아요.</p>
     <div class="repos">
-      <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_AI" data-roles="data base gnn temporal xai">
+      <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_AI" data-roles="data base gnn">
         <div class="head"><span class="ico">🧪</span><span class="nm">WhiteEye-DL_AI</span><span class="mine">내 일</span></div>
         <p>데이터 검증 · 그래프 구축 · 기준 모델과 GNN 비교 실험 · 실험 기록</p>
         <div class="stack"><span class="tag">PyTorch Geometric</span><span class="tag">LightGBM</span><span class="tag">Polars</span></div>
       </a>
       <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_BE" data-roles="service">
         <div class="head"><span class="ico">⚙️</span><span class="nm">WhiteEye-DL_BE</span><span class="mine">내 일</span></div>
-        <p>거래별 위험점수 · 상위 K건 심사 큐 · 근거 거래 API</p>
-        <div class="stack"><span class="tag">FastAPI (제안)</span></div>
+        <p>Kafka 과거 거래 재생 · 상위 K 목록 · 관련 거래 · 의견 API</p>
+        <div class="stack"><span class="tag">FastAPI</span><span class="tag">Kafka</span></div>
       </a>
-      <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_FE" data-roles="service xai">
+      <a class="card repo" href="https://github.com/WhiteEye-DL/WhiteEye-DL_FE" data-roles="fe">
         <div class="head"><span class="ico">🎨</span><span class="nm">WhiteEye-DL_FE</span><span class="mine">내 일</span></div>
-        <p>의심거래 검토 대시보드 · 관계망 화면 · 담당자 판단</p>
+        <p>가짜 데이터 기반 React 시안 · 오늘 검토 · 관계망</p>
         <div class="stack"><span class="tag">React + TypeScript</span><span class="tag">Vite</span></div>
       </a>
     </div>
@@ -506,14 +505,14 @@
         <h3>📏 같은 기준으로 잰다</h3>
         <p>모든 모델은 <b>같은 데이터 버전 · 같은 시간순 분할 · 같은 평가 코드</b>를 씁니다. 기준이 바뀌면 노션 문서 버전을 올려요.</p>
         <div class="split">
-          <div style="flex:60;background:var(--ink);color:#fff">Train 60%</div>
-          <div style="flex:20;background:#8A8A8A;color:#fff">Val 20%</div>
-          <div style="flex:20;background:#E7E7E7;color:var(--ink)">Test 20%</div>
+          <div style="flex:3;background:var(--ink);color:#fff">학습</div>
+          <div style="flex:2;background:#8A8A8A;color:#fff">검증</div>
+          <div style="flex:2;background:#E7E7E7;color:var(--ink)">평가</div>
         </div>
       </div>
       <div class="card rule">
         <h3>⏳ 미래를 보지 않는다</h3>
-        <p>예측 시점 <b>이전에 관측된 거래만</b> 그래프와 특성에 넣어요. 정규화 · 특성 선택 · 재표본화는 학습 데이터 기준으로만, 임계값은 검증에서 고르고 테스트는 마지막에 한 번.</p>
+        <p>예측 시점 <b>이전에 관측된 거래만</b> 그래프와 특성에 넣어요. 정규화 · 특성 선택 · 재표본화는 학습 데이터 기준으로만, 후보는 검증 구간에서 비교하고, 기존 테스트 구간에서 얻은 예비 결과는 탐색적으로 표시해요.</p>
       </div>
       <div class="card rule">
         <h3>🌿 브랜치 · PR</h3>
@@ -531,14 +530,13 @@
 
   <!-- 07 -->
   <section id="decide">
-    <div class="sec-head"><span class="no">07</span><h2>첫 회의에서 정할 것</h2></div>
+    <div class="sec-head"><span class="no">07</span><h2>연동 전 확인할 것</h2></div>
     <p class="sec-sub">체크는 이 화면에서만 표시돼요. 결정한 내용은 노션에 남겨 주세요.</p>
     <div class="card decide">
-      <label><input type="checkbox"><div><b>① 메인 데이터 다운로드 담당과 공유 방식</b><span>원본은 GitHub에 올리지 않으니 팀 드라이브 경로를 정해요</span></div></label>
-      <label><input type="checkbox"><div><b>② 팀원별 역할</b><span>5인이면 XAI 역할을 나눠 맡을지, 6인이면 따로 둘지</span></div></label>
-      <label><input type="checkbox"><div><b>③ GPU 환경</b><span>Colab / 개인 GPU — 라이브러리 버전도 여기 맞춰 고정</span></div></label>
-      <label><input type="checkbox"><div><b>④ 공통 평가 기준과 필수 기능</b><span>K 값, 분할 날짜 경계, MVP 범위</span></div></label>
-      <label><input type="checkbox"><div><b>⑤ 데이터 검증 실패 시 대체 범위</b><span>AMLworld를 못 쓰면 어디까지 줄일지</span></div></label>
+      <label><input type="checkbox"><div><b>모델 점수·모의 규칙·재생 거래</b><span>같은 거래 ID로 파일을 받아 재생 환경에서 확인해요.</span></div></label>
+      <label><input type="checkbox"><div><b>FE와 BE 연결</b><span>API 계약과 응답 예시로 목록·거래 상세·의견 저장을 확인해요.</span></div></label>
+      <label><input type="checkbox"><div><b>공통 평가</b><span>시간순 분할과 일별 검토 건수를 맞춰 비교해요.</span></div></label>
+      <label><input type="checkbox"><div><b>브라우저 시연</b><span>거래 재생부터 마감과 의견 저장까지 확인해요.</span></div></label>
     </div>
   </section>
 
@@ -561,18 +559,17 @@
   <div class="wrap">
     <img src="logo.svg" alt="">
     <div><b>WhiteEye-DL</b> · 흰 눈은 먼저 알아챕니다</div>
-    <div class="sp">iM Digital Banker Academy · 딥러닝 프로젝트 · 기획 2026.12</div>
+    <div class="sp">iM Digital Banker Academy · 딥러닝 프로젝트 · 2026.12</div>
   </div>
 </footer>
 
 <script>
   const ROLES = {
-    data:     ["🗃️ 데이터 엔지니어링", "데이터 확보 · EDA · 시간순 분할 · 그래프 구축 · 공통 스키마. 모두가 쓰는 데이터 버전과 분할을 책임져요."],
-    base:     ["📐 기준 모델 · 평가", "규칙 · LightGBM · 그래프 통계 ML과 공통 평가 코드. 오탐과 미래 정보 누수를 점검해요."],
-    gnn:      ["🕸️ GNN 모델", "GraphSAGE · GAT 같은 간선 분류 모델. 이웃 샘플링 · 미니배치로 GPU 안에서 돌게 만들어요."],
-    temporal: ["⏱️ 시간 모델 · 심화", "시간 특성과 Temporal GNN. 처음 보는 계좌에서도 되는지, 일찍 잡을 수 있는지 확인해요."],
-    service:  ["🖥️ 서비스 · 통합", "심사 큐 · 백엔드 API · 관계망 UI를 만들고 전체 시연을 묶어요."],
-    xai:      ["🔍 XAI · 업무 효율", "근거 거래 추출과 충실도 평가, Recall@K · 심사 비용 분석, 사례 검토를 맡아요."]
+    data:    ["🗃️ 데이터 · 금융 분석", "합성 거래 데이터 검증, 금융 도메인 해석, 모의 규칙과 심사 기준을 정리해요."],
+    base:    ["📐 PM · 공통 평가", "공통 데이터 · 평가 기준을 관리하고 기준 모델과 정형 딥러닝을 비교해요."],
+    gnn:     ["🕸️ 그래프 딥러닝", "거래 관계와 시간을 활용하는 모델, 학습 불균형과 미탐 사례를 살펴봐요."],
+    service: ["⚙️ 백엔드 · 운영", "Kafka 과거 거래 재생, 검토 목록 · 관련 거래 · 의견 API와 운영 환경을 맡아요."],
+    fe:      ["🖥️ 프론트엔드 · 심사 UX", "오늘 검토, 거래 상세 · 2D 관계망, 의견 화면을 React로 만들어요."]
   };
   const buttons = document.querySelectorAll(".role");
   const items = document.querySelectorAll("[data-roles]");
@@ -593,12 +590,14 @@
   }
   buttons.forEach(b => b.addEventListener("click", () => apply(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.role)));
   const init = new URLSearchParams(location.search).get("role");
-  if (init && ROLES[init]) apply(init);
+  const legacyRoles = { temporal: "gnn", xai: "fe" };
+  const initialRole = Object.hasOwn(legacyRoles, init) ? legacyRoles[init] : init;
+  if (Object.hasOwn(ROLES, initialRole)) apply(initialRole);
 
   // embed: 오늘 단계 · 다음 마감
   (function(){
-    const DUE=[["2026-12-09T18:00","기획서"],["2026-12-14T23:59","데이터 명세서"],["2026-12-15T09:00","보고서 · PPT 초안"],["2026-12-18T09:00","최종본"],["2026-12-18T13:00","발표"],["2026-12-18T22:00","전체 파일"]];
-    const now=new Date(), day=now.toISOString().slice(0,10);
+    const DUE=[["2026-12-09T18:00","기획서"],["2026-12-14T23:59","데이터 명세서"],["2026-12-15T09:00","보고서 · PPT 초안"],["2026-12-18T09:00","최종본"],["2026-12-18T13:00","발표"],["2026-12-18T17:50","평가지"],["2026-12-18T22:00","전체 파일"]];
+    const now=new Date();
     const kst=new Date(now.getTime()+9*3600e3).toISOString().slice(0,10);
     document.querySelectorAll(".e-st").forEach(el=>{
       if(kst>el.dataset.e) el.classList.add("past");
