@@ -45,7 +45,7 @@
   ],
   "citations": [
     {
-      "doc_id": "특금법",
+      "doc_id": "FTRA_Act-제4조-1",
       "article": "제4조 제1항",
       "purpose": "의심거래 보고 절차"
     },
@@ -62,7 +62,8 @@
   ],
   "ai_recommendation": "recommend_investigation",
   "generator": {
-    "model": "(결정 전)",
+    "mode": "mock",
+    "model": "none",
     "prompt_version": "p0",
     "kb_version": "kb0"
   }

@@ -45,19 +45,22 @@
 - `facts`[{`text`, `refs`}]: 사실 문장. 숫자 · 날짜 · 거래 ID마다 값 주소(`refs`) 필수 — `tx:<tx_id>.<열>`, `agg:<이름>`, `crit:<번호>.<키>`
 - `inferences`[{`text`, `basis_refs`}]: 추론 · 해석 문장(사실과 분리). 단정 표현 금지
 - `criteria`[{`id`, `text`, `refs`}]: CaseFacts에서 `met: true`인 기준만
-- `citations`[{`doc_id`, `article`, `purpose`, `quote`}]: 지식베이스 등록 문서만. 해외 자료(FATF · FFIEC)는 국내 법적 근거로 쓰지 않고 원문 인용 금지(요약 + 링크)
+- `citations`[{`doc_id`, `article`, `purpose`, `quote`}]: 지식베이스 등록 문서만. **국내 법령 `doc_id` = 지식베이스 조각 ID**(이재혁 `laws.jsonl`, `<법령코드>-제N조[의M]-<조각번호>`, 예 `FTRA_Rep-제3조-1`; 법령코드 `FTRA_Act` 특금법 · `FTRA_Enf` 시행령 · `FTRA_Rep` 보고 및 감독규정 · `AML_CFT` 업무규정). `article`은 선택(쓰면 조각의 조와 같아야 함), `quote`는 그 조각 원문의 연속 구간. 법령명 · 번호 · 시행일 · 조 제목은 LLM이 쓰지 않고 `laws.jsonl`에서 가져와 표시한다. 검증기 오류 `CITATION_ARTICLE_MISMATCH` · `CITATION_QUOTE_MISMATCH`. 해외 자료(FATF · FFIEC)는 국내 법적 근거로 쓰지 않고 원문 인용 금지(요약 + 링크)
 - `missing_info`[], `additional_checks`[]: 확인 못 한 정보, 담당자가 더 볼 것
 - `ai_recommendation`: `recommend_priority_review`(우선 검토 권고) | `recommend_investigation`(추가 조사 권고). **AI 권고일 뿐 담당자 결정이 아니다.** 담당자 결정은 BE `POST /api/reviews`의 `opinion`(`priority_report` · `investigate` · `exclude`)에만 저장한다. AI는 제외를 권고하지 않는다. 화면에서는 "AI 권고"로 표시하고 담당자 의견 선택 칸에 미리 채우지 않는다
-- `generator`: 모델 ID · 프롬프트 버전 · 지식베이스 버전
+- `generator`: 생성 방식(`mode`: subagent · api · mock · template) · 모델 ID · 실행 환경 · 프롬프트 버전 · 지식베이스 버전(§3-1)
 - 검증 결과: `{ok, issues[{code, where, message, severity}]}`. 오류 코드는 AI 저장소 `feat/review-validator`의 `docs/review_validator.md` 표.
 - **검증 실패 처리 [추천안]**: `severity=error`가 있는 문장은 화면 · 보고서에 내보내지 않고 "검증 실패" 표시, 사실 문장 전체가 실패하면 CaseFacts 기반 템플릿 문장으로 대체.
 
-### 3-1. 생성 모델 [추천안 D-F2 · 비용 미승인]
+### 3-1. 생성 모델 · 생성기 [확정 D-F2 · 유료 API 호출 없음]
 
-- 추천: Claude Sonnet 5.5(`claude-sonnet-5-5`). 공식 문서(12/9 확인): 입력 $2 · 출력 $10 / 100만 토큰, 배치 처리 절반, JSON 스키마 구조화 출력(`output_config.format`) 지원.
-- 1회 토큰 추정: 입력 8~12K(지시문 · 스키마 2K + CaseFacts 2~3K + 검색 조각 4~6K) · 출력 1.5~2K → 1회 약 $0.03~0.045.
-- 호출 수 추정: 심사 평가 사례 30건 × 비교 3종(LLM 단독 · 검색 RAG 2종 중 대표) + 보고서 30건 × 2종(LLM · RAG) + 개발 · 재시도 → 약 300회, **약 $9~13**. 비용 상한 USD 20은 제안이며 사용자 승인 전에는 유료 호출을 하지 않는다.
-- 대안(비교용 기록만): Claude Haiku 5.5(`claude-haiku-5-5`, 입력 $0.10 · 출력 $0.50, 10만 토큰 이하 기준)는 같은 300회 약 $0.5 미만. 한국어 법령 인용 품질을 S/R 평가에서 확인하기 전에는 추천하지 않는다.
+상용 서비스가 아니므로 고가 LLM을 쓰지 않는다. 특정 모델은 지금 정하지 않는다.
+
+- **개발 단계**: Claude Code 하위 에이전트로 심사 의견 · 보고서 초안 생성을 시험한다. 하위 에이전트에는 실제 RAG 검색 결과(조항 원문 · `doc_id`)와 CaseFacts만 주고, §3 스키마의 JSON을 만들게 한다. 결과 파일은 저장해 두고 검증기로 거래 사실 · 수치 · 인용 근거 · 출력 형식을 확인한다. **별도 유료 LLM API 호출은 하지 않는다.**
+- **시험 기록**: `generator.mode = "subagent"`, `model`(하위 에이전트 모델 ID), `runtime`(Claude Code 버전 · 실행 일시), `prompt_version`, `kb_version`. 평가 사례와 정답 근거(사실 값 · 기대 조항)는 생성 전에 정해 둔다(EXPERIMENT_SPEC §8).
+- **주장 범위**: 하위 에이전트 결과는 "생성 형식 · 검증 절차가 동작한다"는 근거로만 쓰고, 실제 서비스용 LLM의 성능으로 주장하지 않는다.
+- **서비스 연동 단계**: 한국어와 구조화 출력(JSON 스키마)을 지원하는 저비용 모델을 쓴다. 모델 선택은 연동 시점에 담당자 재량(D-G2)이며 비용이 드는 호출은 사용자 승인 후.
+- **생성기 인터페이스**: 생성 모델을 쉽게 바꾸도록 `generate(case_facts, retrieved) -> review_opinion` 한 가지 형태로 감싼다. 구현은 ① `stored`(하위 에이전트 등이 미리 만든 JSON 파일 읽기) ② `mock`(고정 응답) ③ `template`(CaseFacts 템플릿 문장) ④ `api`(서비스 연동용). API 키가 없어도 ①~③으로 CaseFacts → 생성 → 검증기 → 보고서 → 화면 전체 흐름을 시험할 수 있어야 한다.
 
 ## 4. 심사 → 보고: 보고서 초안 [추천안 D-I5]
 

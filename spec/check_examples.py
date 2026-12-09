@@ -16,6 +16,9 @@ checks = {
     "CaseFacts 에 정답 라벨 금지": not ok("case_facts.schema.json", {**cf, "is_laundering": 1}),
     "AI 권고에 담당자 결정 값(exclude) 금지": not ok("review_opinion.schema.json", {**op, "ai_recommendation": "exclude"}),
     "AI 권고에 담당자 결정 값(priority_report) 금지": not ok("review_opinion.schema.json", {**op, "ai_recommendation": "priority_report"}),
+    "생성 출처 mode 필수": not ok("review_opinion.schema.json", {**op, "generator": {k: v for k, v in op["generator"].items() if k != "mode"}}),
+    "생성 출처 mode 값 제한": not ok("review_opinion.schema.json", {**op, "generator": {**op["generator"], "mode": "sonnet"}}),
+    "국내 법령 옛 표기(특금법) 금지": not ok("review_opinion.schema.json", {**op, "citations": [{"doc_id": "특금법", "purpose": "법적 근거"}]}),
     "잘못된 값 주소 금지": not ok("review_opinion.schema.json", {**op, "facts": [{"text": "x", "refs": ["amount"]}]}),
     "계좌 ID 는 은행:계좌": not ok("transaction.schema.json", {**cf["target"], "sender": "8000A1"}),
 }
