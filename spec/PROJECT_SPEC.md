@@ -72,7 +72,7 @@
 |---|---|
 | D07 Val 비교 | 공통 데이터 공유(DATA_SPEC §8), `eval_predictions.py`(준비됨), 그래프 전처리 P0 |
 | CaseFacts 생성(BE) | 심사 기준 정의 ①~⑤ (DECISIONS D-D), INTERFACE_SPEC §2 |
-| RAG 심사 의견 생성 | CaseFacts 예시(`examples/` 준비됨), 지식베이스 문서 ID 규칙, 생성기 인터페이스(INTERFACE §3-1 · D-F2). 개발 단계 생성은 Claude Code 하위 에이전트 저장본으로 시험. **최종 탐지 모델은 필요 없음** — 사례는 D03 Val 상위 500에서 고르고 모델이 바뀌면 같은 형식으로 다시 만듦(D-H1) |
+| RAG 심사 의견 생성 | CaseFacts 예시(`examples/` 준비됨), 지식베이스 문서 ID 규칙, 생성기 인터페이스(INTERFACE §3-1 · D-F2). 개발 단계 생성은 Claude Code 하위 에이전트 저장본으로 시험. **최종 탐지 모델은 필요 없음** — 1차 사례는 공통 CaseFacts 예시 기반 합성 3건(점수 "예시"), 실제 사례는 모델 선정 뒤(D-H1, 12/9 변경) |
 | 검증기 연동 | RAG 출력 JSON(INTERFACE_SPEC §3) |
 | 보고서 초안 | 검증 통과한 심사 의견, 담당자 의견 이력(BE `reviews`) |
 | 서비스 점수 파일 | 최종 모델 선정(12/11 Val) — 그 전에는 LightGBM `common_v1` 점수로 연동 |
