@@ -12,6 +12,22 @@
 
 GNN을 비교군에 넣는 이유: 자금세탁은 여러 계좌를 거치는 분산 · 집중 · 연쇄 이동으로 나타나 거래 한 건의 특성만으로는 보기 어렵다. 그래프 모델이 이 구조를 직접 학습하는지, 관계 특성을 넣은 정형 모델(D03)보다 나은지를 같은 조건에서 검증한다. GNN이 더 낫다고 전제하지 않는다.
 
+## 공유 문서에서 부르는 이름
+
+Slack · Notion · PR 설명 · 보고서 · 발표자료에서는 아래 이름을 먼저 쓰고 번호는 괄호로 붙인다(AGENTS §6). 번호 · 설정 키 · 파일명은 바꾸지 않는다.
+
+| 번호 | 부르는 이름 | 결과 위치 |
+|---|---|---|
+| D01 · D02 · D03 | LightGBM — 거래 정보만 / + 계좌 이력 / + 이력 · 관계 | [공통 데이터 · 평가기 사용법 4절 「결과 읽는 법」](https://github.com/WhiteEye-DL/WhiteEye-DL_AI/blob/feat/common-data-eval/docs/common_data_eval.md) (원본 표: 각자 실행한 `outputs/runs/.../common_v1/summary.csv`) |
+| D04 · D05 | MLP — 거래 정보만 / 이력 · 관계 입력 | 같음 |
+| D06 | Residual MLP — 이력 · 관계 입력(정형 딥러닝 기준 모델) | 같음 |
+| D07 | 그래프 딥러닝 모델(MEGA-PNA-lite, 전종문) | 전종문 [전처리 검토 자료](https://github.com/WhiteEye-DL/WhiteEye-DL_AI/tree/feat/eda-common-v1/docs/eda_common_v1) |
+| I01 · I01b | 가중 손실(양성 가중 BCE) | 아래 §2 개선 실험 결과 표 |
+| I02 | Focal 손실 | 아래 §2 표 |
+| I06_ref · I06a~c | Val 점수 흔들림 원인 점검(요일 · 누적 열 · 스냅샷 통계 제거). §3의 I06(GAN 증강)과 번호가 겹치므로 공유 글에서는 반드시 이름으로 부른다 | 같음 |
+| EXP-15 | RAG 법령 검색 비교 평가(이재혁) | [RAG 검색 평가 PR(AI #4)](https://github.com/WhiteEye-DL/WhiteEye-DL_AI/pull/4) |
+| EV · EV2 | 검증기 평가 세트 — 규칙 수정에 쓴 세트 / 규칙을 모르는 작성자가 만든 독립 세트 | [검증기 독립 평가 PR(AI #8)](https://github.com/WhiteEye-DL/WhiteEye-DL_AI/pull/8) |
+
 ## 1. 공통 조건 `common_v1` [확정 D-B1]
 
 | 항목 | 값 |
