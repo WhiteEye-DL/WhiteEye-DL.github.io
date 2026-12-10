@@ -29,13 +29,23 @@
 - BE 문서 기준(`docs/API.md` v2.1, PR #13 검토 중): `related[].row.rank`는 항상 `null`, mock에서 `cluster_id`는 `null`, `GET /metrics`는 Task 6d 예정(아직 구현 안 됨).
 - **조치 필요(양대천)**: AI 쪽 서비스 샘플(`service_sample_val0907`)은 v2.1 이전 열 이름(`score_raw`, `from_account` 등)이다 → 위 형식으로 다시 만든다.
 
-## 2. BE → RAG: CaseFacts [확정 D-I3 — 이성진 · 이재혁 동의, BE #22 리뷰 중]
+## 2. BE → RAG: CaseFacts [확정 D-I3 — 이성진 · 이재혁 동의, BE #22 병합 · 경계 조건은 BE #26 리뷰 중]
 
 스키마: [`schemas/case_facts.schema.json`](schemas/case_facts.schema.json), 예시: [`examples/case_facts.example.json`](examples/case_facts.example.json)
 
 - **만드는 쪽: BE(이성진)** — 거래 사실 · 집계 · 심사 기준은 SQL/Python으로 계산한다. LLM은 계산하지 않는다.
 - 내용: `case_id`, `as_of`(= visible_until), `tx_time`, `target`(거래 원본 열 + `amount_usd`), `score` · `rank_in_day` · `model_run_id`, `criteria`[{`id`, `met`(true/false/null), `values`, `evidence_tx_ids`}], `related`[{거래, `hop`, `direction`, `method`, `relation`, `after_target`}], `aggregates`(이름 규칙 `<대상>_<방향>_<기간>_<통계>` 예 `sender_out_24h_usd_sum`), `unknowns`(확인할 수 없는 정보 문장 목록), `criteria_version`.
-- `met: null` = 판단 불가(예: 이력 부족). 이유는 `unknowns`에 적는다.
+- `met: null` = 판단 불가(예: 이력 부족). 이유는 `unknowns`에 적는다. FE는 「판단 불가」로 표시한다(해당 · 해당 없음과 구분).
+- 기준별 `values` 키(BE #26, `criteria_version: be-v3-c1to5`). 값 주소는 `crit:<번호>.<키>`(예 `crit:2.recv_usd_24h`).
+
+| 기준 | `values` 키 | `evidence_tx_ids` |
+|---|---|---|
+| ① 분산 송금 | `n_receivers` | 보낸 거래들 |
+| ② 입금 후 송금 | `recv_usd_24h`(받은 금액 합, USD) · `amount_usd`(이번 송금액, USD) · `recv_ratio` | 받은 거래들 |
+| ③ 연쇄 이동 | `chain_depth` | 해당이면 연쇄 거래 3건 |
+| ④ 금액 급증 | `n_prior_sends` · `prior_median_paid` · `paid_to_median_ratio` | 없음 |
+| ⑤ 여러 계좌에서 모임 | `n_senders_to_receiver` | 받는 계좌로 들어온 입금들 |
+
 - ③ 연쇄 이동의 근거 거래는 2단계 관련 거래 범위 밖(3단계)일 수 있다 → **③의 `evidence_tx_ids` 거래는 순위 · 범위와 상관없이 `related`에 `method: "criterion_chain"`으로 함께 넣는다.**
 
 ## 3. RAG → 검증기: 심사 의견 [확정 D-I4 — 이재혁 동의]
@@ -63,7 +73,7 @@
 - **서비스 연동 단계**: 한국어와 구조화 출력(JSON 스키마)을 지원하는 저비용 모델을 쓴다. 모델 선택은 연동 시점에 담당자 재량(D-G2)이며 비용이 드는 호출은 사용자 승인 후.
 - **생성기 인터페이스**: 생성 모델을 쉽게 바꾸도록 `generate(case_facts, retrieved) -> review_opinion` 한 가지 형태로 감싼다. 구현은 ① `stored`(하위 에이전트 등이 미리 만든 JSON 파일 읽기) ② `mock`(고정 응답) ③ `template`(CaseFacts 템플릿 문장) ④ `api`(서비스 연동용). API 키가 없어도 ①~③으로 CaseFacts → 생성 → 검증기 → 보고서 → 화면 전체 흐름을 시험할 수 있어야 한다.
 
-## 4. 심사 → 보고: 보고서 초안 [확정 D-I5 — 김성진 동의, BE #23 리뷰 중]
+## 4. 심사 → 보고: 보고서 초안 [확정 D-I5 — 김성진 동의, BE #23 병합]
 
 스키마: [`schemas/report_draft.schema.json`](schemas/report_draft.schema.json)
 
@@ -75,7 +85,8 @@
 ## 5. BE → FE
 
 - **REST · WebSocket · Row · Snapshot · 오류 코드는 API.md v2.1 그대로.** FE mock: `WhiteEye-DL_BE/docs/mock/`.
-- 심사 기준 ⑤ 정의는 확정(D-D2). BE가 D-D3 경계 조건과 함께 `criteria`에 5를 더하고 API v2.2로 올린다(형식 변화 없음, 값 범위만). 12/10 현재 BE 미구현.
+- 심사 기준 ⑤(D-D2)와 경계 조건(D-D3)은 BE #26(API v3.0, 리뷰 중)에서 반영했다. 경로는 그대로이고, CaseFacts · 보고서의 ② 값 키가 `recv_usd_24h` · `amount_usd`로 바뀌고 ⑤가 생기며 ④는 `met: null`일 수 있다(§2 표).
+- **담당자 의견 저장 키 [추천안 D-I9]**: 날짜 + `tx_id` 하나로 쓴다. BE 의견 API(`POST /api/reviews`의 `tx_id`)가 기준이고, 사례 ID는 `case_id = C-YYYYMMDD-{tx_id}`(자리 채움 없음, 예 `C-20220907-100`). 상위 K 목록 밖 규칙 경보도 같은 거래 키로 저장한다(따로 `out:` 키를 만들지 않음). 그래야 흐름 화면의 「저장된 의견」 수에 목록 밖 경보도 잡힌다.
 - RAG · 보고 확장(제안, v2.2 후보 · 기존 경로 변경 없음):
 
 | 메서드 · 경로 | 응답 | 상태 · 오류 |
@@ -92,12 +103,12 @@
 
 ## 6. 심사 기준 정의 (D-D, 팀 정의 · 법령 기준 아님)
 
-| 번호 | 이름 | 정의(`[tx_time − 24h, tx_time)` 창, 이번 거래 포함 규칙) | BE 현재 구현과 차이 → 추천 |
+| 번호 | 이름 | 정의(`[tx_time − 24h, tx_time이 든 분의 시작)` 창, 이번 거래 포함 규칙) | BE 구현(#26, 리뷰 중) |
 |---|---|---|---|
-| ① | 분산 송금 | 보내는 계좌가 서로 다른 **3곳 이상**으로 송금(이번 거래 받는 계좌 포함) | 같음. 자기 이체(보내는 = 받는 계좌)는 세지 않음 |
-| ② | 입금 후 송금 | 보내는 계좌가 받은 금액 합 ≥ 이번 송금액의 **50%** | 현재 받은 통화 금액과 보낸 통화 금액을 그대로 비교 → **USD 환산 후 비교** |
-| ③ | 연쇄 이동 | 시각이 앞서는 입금을 거꾸로 따라가 **3단계 이상** 이어져 보내는 계좌로 들어옴 | 같음. 근거 거래를 CaseFacts에 포함(§2) |
-| ④ | 금액 급증 | 이번 송금액 ≥ 이전 송금액 중앙값의 **5배** | 기간 제한 없음(9/1부터). **이전 송금 3건 미만이면 `null`(판단 불가)**, USD 환산 |
-| ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | 정의 확정(D-D2). **BE 미구현** — D-D3과 함께 반영 예정 |
+| ① | 분산 송금 | 보내는 계좌가 서로 다른 **3곳 이상**으로 송금(이번 거래 받는 계좌 포함) | 같음. 자기 이체(보내는 = 받는 계좌)는 세지 않음 · `n_receivers` |
+| ② | 입금 후 송금 | 보내는 계좌가 받은 금액 합 ≥ 이번 송금액의 **50%** | **USD 환산 후 비교**(반영) · `recv_usd_24h` · `amount_usd` · `recv_ratio` |
+| ③ | 연쇄 이동 | 시각이 앞서는 입금을 거꾸로 따라가 **3단계 이상** 이어져 보내는 계좌로 들어옴 | 같음. 근거 거래를 CaseFacts에 포함(§2) · `chain_depth` |
+| ④ | 금액 급증 | 이번 송금액 ≥ 이전 송금액 중앙값의 **5배** | 기간 제한 없음(9/1부터). **이전 송금 3건 미만이면 `null`(판단 불가)**(반영) · `n_prior_sends` · `prior_median_paid` · `paid_to_median_ratio`. **차이: BE는 USD 환산이 아니라 보낸 통화 금액(`amount_paid`)끼리 비교** — 같은 계좌의 송금끼리라 대부분 같은 통화지만, 한 계좌가 여러 통화로 보내면 섞인다. USD로 바꿀지 확인 필요 |
+| ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | 정의 확정(D-D2). 반영 · `n_senders_to_receiver` |
 
-공통: 현재 BE 창은 같은 분 거래를 포함(`≤ tx_time`) → 같은 분 안의 순서를 알 수 없으므로 **같은 분 제외(`<`)** 추천. 경계 조건(같은 분 제외 · ② USD · ④ 3건 미만 `null`)은 **확정 D-D3**(이성진 · 이재혁 동의, 12/10). BE 반영 때 기준별 판단 불가(`null`) 건수를 함께 기록한다. 같은 분에 몰아 보낸 분할 송금은 덜 잡히는 한계가 있다. 계좌 구분은 `은행:계좌` ID.
+공통: 같은 분 안의 순서를 알 수 없으므로 **같은 분 거래는 제외**한다(BE #26 반영: ③ 연쇄 · ④ 이력 · CaseFacts 집계도 같음). 경계 조건(같은 분 제외 · ② USD · ④ 3건 미만 `null`)은 **확정 D-D3**(이성진 · 이재혁 동의, 12/10). 기준별 판단 불가(`null`) 건수는 BE `docs/운영기록.md`에 있다(9/7 샘플: ④만 18,619 / 29,342건, 하루치 샘플이라 이력이 0시부터인 탓). 같은 분에 몰아 보낸 분할 송금은 덜 잡히는 한계가 있다. 계좌 구분은 `은행:계좌` ID.

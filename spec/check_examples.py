@@ -20,6 +20,7 @@ checks = {
     "생성 출처 mode 값 제한": not ok("review_opinion.schema.json", {**op, "generator": {**op["generator"], "mode": "sonnet"}}),
     "국내 법령 옛 표기(특금법) 금지": not ok("review_opinion.schema.json", {**op, "citations": [{"doc_id": "특금법", "purpose": "법적 근거"}]}),
     "잘못된 값 주소 금지": not ok("review_opinion.schema.json", {**op, "facts": [{"text": "x", "refs": ["amount"]}]}),
+    "case_id 는 자리 채움 없음": not ok("case_facts.schema.json", {**cf, "case_id": "C-20220907-000100"}),
     "계좌 ID 는 은행:계좌": not ok("transaction.schema.json", {**cf["target"], "sender": "8000A1"}),
 }
 for k, v in checks.items():
