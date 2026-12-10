@@ -46,7 +46,7 @@
 - `inferences`[{`text`, `basis_refs`}]: 추론 · 해석 문장(사실과 분리). 단정 표현 금지
 - `criteria`[{`id`, `text`, `refs`}]: CaseFacts에서 `met: true`인 기준만
 - `citations`[{`doc_id`, `article`, `purpose`, `quote`}]: 지식베이스 등록 문서만. **국내 법령 `doc_id` = 지식베이스 조각 ID**(이재혁 `laws.jsonl`, `<법령코드>-제N조[의M]-<조각번호>`, 예 `FTRA_Rep-제3조-1`; 법령코드 `FTRA_Act` 특금법 · `FTRA_Enf` 시행령 · `FTRA_Rep` 보고 및 감독규정 · `AML_CFT` 업무규정). `article`은 선택(쓰면 조각의 조와 같아야 함), `quote`는 그 조각 원문의 연속 구간. 법령명 · 번호 · 시행일 · 조 제목은 LLM이 쓰지 않고 `laws.jsonl`에서 가져와 표시한다. 검증기 오류 `CITATION_ARTICLE_MISMATCH` · `CITATION_QUOTE_MISMATCH`. 해외 자료(FATF · FFIEC)는 국내 법적 근거로 쓰지 않고 원문 인용 금지(요약 + 링크)
-- (제안 D-I8, 합의 전 · 스키마 미반영) `inferences[*].citation_idx`: 추론 문장이 기대는 `citations` 번호. 선택 필드로만 추가해 기존 출력이 깨지지 않게 한다.
+- `inferences[*].citation_idx` [확정 D-I8, 선택]: 추론 문장이 기대는 `citations` 번호(0부터, 정수 배열). 없어도 유효하다. 생성 프롬프트는 거래를 말할 때마다 거래 ID를 쓴다.
 - `missing_info`[], `additional_checks`[]: 확인 못 한 정보, 담당자가 더 볼 것
 - `ai_recommendation`: `recommend_priority_review`(우선 검토 권고) | `recommend_investigation`(추가 조사 권고). **AI 권고일 뿐 담당자 결정이 아니다.** 담당자 결정은 BE `POST /api/reviews`의 `opinion`(`priority_report` · `investigate` · `exclude`)에만 저장한다. AI는 제외를 권고하지 않는다. 화면에서는 "AI 권고"로 표시하고 담당자 의견 선택 칸에 미리 채우지 않는다
 - `generator`: 생성 방식(`mode`: subagent · api · mock · template) · 모델 ID · 실행 환경 · 프롬프트 버전 · 지식베이스 버전(§3-1)
@@ -98,6 +98,6 @@
 | ② | 입금 후 송금 | 보내는 계좌가 받은 금액 합 ≥ 이번 송금액의 **50%** | 현재 받은 통화 금액과 보낸 통화 금액을 그대로 비교 → **USD 환산 후 비교** |
 | ③ | 연쇄 이동 | 시각이 앞서는 입금을 거꾸로 따라가 **3단계 이상** 이어져 보내는 계좌로 들어옴 | 같음. 근거 거래를 CaseFacts에 포함(§2) |
 | ④ | 금액 급증 | 이번 송금액 ≥ 이전 송금액 중앙값의 **5배** | 기간 제한 없음(9/1부터). **이전 송금 3건 미만이면 `null`(판단 불가)**, USD 환산 |
-| ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | 정의 확정(D-D2). **BE 미구현** — D-D3 답 뒤 함께 추가 |
+| ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | 정의 확정(D-D2). **BE 미구현** — D-D3과 함께 반영 예정 |
 
-공통: 현재 BE 창은 같은 분 거래를 포함(`≤ tx_time`) → 같은 분 안의 순서를 알 수 없으므로 **같은 분 제외(`<`)** 추천. 경계 조건(같은 분 제외 · ② USD · ④ 3건 미만 `null`)은 D-D3 추천안 — 이성진 동의, 이재혁 답 대기. 계좌 구분은 `은행:계좌` ID.
+공통: 현재 BE 창은 같은 분 거래를 포함(`≤ tx_time`) → 같은 분 안의 순서를 알 수 없으므로 **같은 분 제외(`<`)** 추천. 경계 조건(같은 분 제외 · ② USD · ④ 3건 미만 `null`)은 **확정 D-D3**(이성진 · 이재혁 동의, 12/10). BE 반영 때 기준별 판단 불가(`null`) 건수를 함께 기록한다. 같은 분에 몰아 보낸 분할 송금은 덜 잡히는 한계가 있다. 계좌 구분은 `은행:계좌` ID.

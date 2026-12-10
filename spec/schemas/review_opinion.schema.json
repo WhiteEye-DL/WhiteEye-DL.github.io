@@ -61,6 +61,15 @@
               "type": "string",
               "pattern": "^(tx:[0-9]+\\.[a-z_]+|agg:[a-z0-9_]+|crit:[1-9]\\.[a-z0-9_]+)$"
             }
+          },
+          "citation_idx": {
+            "type": "array",
+            "description": "(선택, D-I8) 이 추론 문장이 기대는 citations 배열의 번호(0부터). 없어도 유효",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1
           }
         }
       }

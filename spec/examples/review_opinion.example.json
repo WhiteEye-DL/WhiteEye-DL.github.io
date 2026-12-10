@@ -24,6 +24,9 @@
       "basis_refs": [
         "crit:1.n_receivers",
         "crit:2.recv_ratio"
+      ],
+      "citation_idx": [
+        0
       ]
     }
   ],
