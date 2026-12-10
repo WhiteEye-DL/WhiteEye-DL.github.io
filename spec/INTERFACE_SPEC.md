@@ -1,4 +1,4 @@
-# INTERFACE_SPEC — 통합 연동 명세 (v0.2 · 검토안)
+# INTERFACE_SPEC — 통합 연동 명세 (v0.3 · 검토안)
 
 > **BE API 계약 v2.1**(`WhiteEye-DL_BE/docs/API.md`, 이성진)이 기준이다. 이 문서는 그것을 바꾸지 않고, RAG · 보고 단계를 **깨지 않는 확장**으로만 더한다.
 > 기계가 읽는 정의: [`schemas/`](schemas/) (JSON Schema 2020-12), 예시: [`examples/`](examples/).
@@ -29,7 +29,7 @@
 - BE 문서 기준(`docs/API.md` v2.1, PR #13 검토 중): `related[].row.rank`는 항상 `null`, mock에서 `cluster_id`는 `null`, `GET /metrics`는 Task 6d 예정(아직 구현 안 됨).
 - **조치 필요(양대천)**: AI 쪽 서비스 샘플(`service_sample_val0907`)은 v2.1 이전 열 이름(`score_raw`, `from_account` 등)이다 → 위 형식으로 다시 만든다.
 
-## 2. BE → RAG: CaseFacts [추천안 D-I3, 이성진 · 이재혁 동의 요청]
+## 2. BE → RAG: CaseFacts [확정 D-I3 — 이성진 · 이재혁 동의, BE #22 리뷰 중]
 
 스키마: [`schemas/case_facts.schema.json`](schemas/case_facts.schema.json), 예시: [`examples/case_facts.example.json`](examples/case_facts.example.json)
 
@@ -38,7 +38,7 @@
 - `met: null` = 판단 불가(예: 이력 부족). 이유는 `unknowns`에 적는다.
 - ③ 연쇄 이동의 근거 거래는 2단계 관련 거래 범위 밖(3단계)일 수 있다 → **③의 `evidence_tx_ids` 거래는 순위 · 범위와 상관없이 `related`에 `method: "criterion_chain"`으로 함께 넣는다.**
 
-## 3. RAG → 검증기: 심사 의견 [추천안 D-I4, 이재혁 동의 요청]
+## 3. RAG → 검증기: 심사 의견 [확정 D-I4 — 이재혁 동의]
 
 스키마: [`schemas/review_opinion.schema.json`](schemas/review_opinion.schema.json), 결과: [`schemas/validation_result.schema.json`](schemas/validation_result.schema.json)
 
@@ -46,11 +46,12 @@
 - `inferences`[{`text`, `basis_refs`}]: 추론 · 해석 문장(사실과 분리). 단정 표현 금지
 - `criteria`[{`id`, `text`, `refs`}]: CaseFacts에서 `met: true`인 기준만
 - `citations`[{`doc_id`, `article`, `purpose`, `quote`}]: 지식베이스 등록 문서만. **국내 법령 `doc_id` = 지식베이스 조각 ID**(이재혁 `laws.jsonl`, `<법령코드>-제N조[의M]-<조각번호>`, 예 `FTRA_Rep-제3조-1`; 법령코드 `FTRA_Act` 특금법 · `FTRA_Enf` 시행령 · `FTRA_Rep` 보고 및 감독규정 · `AML_CFT` 업무규정). `article`은 선택(쓰면 조각의 조와 같아야 함), `quote`는 그 조각 원문의 연속 구간. 법령명 · 번호 · 시행일 · 조 제목은 LLM이 쓰지 않고 `laws.jsonl`에서 가져와 표시한다. 검증기 오류 `CITATION_ARTICLE_MISMATCH` · `CITATION_QUOTE_MISMATCH`. 해외 자료(FATF · FFIEC)는 국내 법적 근거로 쓰지 않고 원문 인용 금지(요약 + 링크)
+- (제안 D-I8, 합의 전 · 스키마 미반영) `inferences[*].citation_idx`: 추론 문장이 기대는 `citations` 번호. 선택 필드로만 추가해 기존 출력이 깨지지 않게 한다.
 - `missing_info`[], `additional_checks`[]: 확인 못 한 정보, 담당자가 더 볼 것
 - `ai_recommendation`: `recommend_priority_review`(우선 검토 권고) | `recommend_investigation`(추가 조사 권고). **AI 권고일 뿐 담당자 결정이 아니다.** 담당자 결정은 BE `POST /api/reviews`의 `opinion`(`priority_report` · `investigate` · `exclude`)에만 저장한다. AI는 제외를 권고하지 않는다. 화면에서는 "AI 권고"로 표시하고 담당자 의견 선택 칸에 미리 채우지 않는다
 - `generator`: 생성 방식(`mode`: subagent · api · mock · template) · 모델 ID · 실행 환경 · 프롬프트 버전 · 지식베이스 버전(§3-1)
 - 검증 결과: `{ok, issues[{code, where, message, severity}]}`. 오류 코드는 AI 저장소 `feat/review-validator`의 `docs/review_validator.md` 표.
-- **검증 실패 처리 [추천안]**: `severity=error`가 있는 문장은 화면 · 보고서에 내보내지 않고 "검증 실패" 표시, 사실 문장 전체가 실패하면 CaseFacts 기반 템플릿 문장으로 대체.
+- **검증 실패 처리 [확정 D-I6 — 김성진 · 이성진 동의, BE #25는 `review-assist` `status: blocked`로 구현 · 리뷰 중]**: `severity=error`가 있는 문장은 화면 · 보고서에 내보내지 않고 "검증 실패" 표시, 사실 문장 전체가 실패하면 CaseFacts 기반 템플릿 문장으로 대체.
 
 ### 3-1. 생성 모델 · 생성기 [확정 D-F2 · 유료 API 호출 없음]
 
@@ -62,7 +63,7 @@
 - **서비스 연동 단계**: 한국어와 구조화 출력(JSON 스키마)을 지원하는 저비용 모델을 쓴다. 모델 선택은 연동 시점에 담당자 재량(D-G2)이며 비용이 드는 호출은 사용자 승인 후.
 - **생성기 인터페이스**: 생성 모델을 쉽게 바꾸도록 `generate(case_facts, retrieved) -> review_opinion` 한 가지 형태로 감싼다. 구현은 ① `stored`(하위 에이전트 등이 미리 만든 JSON 파일 읽기) ② `mock`(고정 응답) ③ `template`(CaseFacts 템플릿 문장) ④ `api`(서비스 연동용). API 키가 없어도 ①~③으로 CaseFacts → 생성 → 검증기 → 보고서 → 화면 전체 흐름을 시험할 수 있어야 한다.
 
-## 4. 심사 → 보고: 보고서 초안 [추천안 D-I5]
+## 4. 심사 → 보고: 보고서 초안 [확정 D-I5 — 김성진 동의, BE #23 리뷰 중]
 
 스키마: [`schemas/report_draft.schema.json`](schemas/report_draft.schema.json)
 
@@ -74,7 +75,7 @@
 ## 5. BE → FE
 
 - **REST · WebSocket · Row · Snapshot · 오류 코드는 API.md v2.1 그대로.** FE mock: `WhiteEye-DL_BE/docs/mock/`.
-- 심사 기준 ⑤가 합의되면 BE가 `criteria`에 5를 더하고 API v2.2로 올린다(형식 변화 없음, 값 범위만).
+- 심사 기준 ⑤ 정의는 확정(D-D2). BE가 D-D3 경계 조건과 함께 `criteria`에 5를 더하고 API v2.2로 올린다(형식 변화 없음, 값 범위만). 12/10 현재 BE 미구현.
 - RAG · 보고 확장(제안, v2.2 후보 · 기존 경로 변경 없음):
 
 | 메서드 · 경로 | 응답 | 상태 · 오류 |
@@ -97,6 +98,6 @@
 | ② | 입금 후 송금 | 보내는 계좌가 받은 금액 합 ≥ 이번 송금액의 **50%** | 현재 받은 통화 금액과 보낸 통화 금액을 그대로 비교 → **USD 환산 후 비교** |
 | ③ | 연쇄 이동 | 시각이 앞서는 입금을 거꾸로 따라가 **3단계 이상** 이어져 보내는 계좌로 들어옴 | 같음. 근거 거래를 CaseFacts에 포함(§2) |
 | ④ | 금액 급증 | 이번 송금액 ≥ 이전 송금액 중앙값의 **5배** | 기간 제한 없음(9/1부터). **이전 송금 3건 미만이면 `null`(판단 불가)**, USD 환산 |
-| ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | **미구현** — 이성진 확인 후 추가 |
+| ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | 정의 확정(D-D2). **BE 미구현** — D-D3 답 뒤 함께 추가 |
 
-공통: 현재 BE 창은 같은 분 거래를 포함(`≤ tx_time`) → 같은 분 안의 순서를 알 수 없으므로 **같은 분 제외(`<`)** 추천. 계좌 구분은 `은행:계좌` ID.
+공통: 현재 BE 창은 같은 분 거래를 포함(`≤ tx_time`) → 같은 분 안의 순서를 알 수 없으므로 **같은 분 제외(`<`)** 추천. 경계 조건(같은 분 제외 · ② USD · ④ 3건 미만 `null`)은 D-D3 추천안 — 이성진 동의, 이재혁 답 대기. 계좌 구분은 `은행:계좌` ID.
