@@ -23,7 +23,9 @@
       "type": "string"
     },
     "case_id": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^C-[0-9]{8}-(0|[1-9][0-9]*)$",
+      "description": "C-YYYYMMDD-{tx_id}, tx_id 자리 채움 없음(D-I9)"
     },
     "tx_id": {
       "type": "string"
