@@ -1,4 +1,6 @@
-# INTERFACE_SPEC — 통합 연동 명세 (v0.3 · 검토안)
+# INTERFACE_SPEC — 통합 연동 명세 (v0.4 로컬 초안 · 팀 합의 전)
+
+> 12/11 방향 수정 초안: §6 은행 시야 판단 불가 처리, §7 은행 시야 · 연구 결과 연동 추가. §0~§5 계약은 그대로다.
 
 > **BE API 계약 v2.1**(`WhiteEye-DL_BE/docs/API.md`, 이성진)이 기준이다. 이 문서는 그것을 바꾸지 않고, RAG · 보고 단계를 **깨지 않는 확장**으로만 더한다.
 > 기계가 읽는 정의: [`schemas/`](schemas/) (JSON Schema 2020-12), 예시: [`examples/`](examples/).
@@ -111,4 +113,48 @@
 | ④ | 금액 급증 | 이번 송금액 ≥ 이전 송금액 중앙값의 **5배** | 기간 제한 없음(9/1부터). **이전 송금 3건 미만이면 `null`(판단 불가)**(반영) · `n_prior_sends` · `prior_median_paid` · `paid_to_median_ratio`. **USD 환산으로 합의**(12/10 15:28 이재혁 · #04 스레드): ②와 같은 `amount_usd`를 쓰고, 환산이 안 되는 이전 송금은 이력에서 뺀 뒤 3건 기준을 적용, 이번 송금이 환산 안 되면 `null`. **BE #26은 아직 보낸 통화 금액(`amount_paid`)끼리 비교 — 반영 대기.** ④ 값 이름은 BE · FE가 필요한 범위만 정한다 |
 | ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | 정의 확정(D-D2). 반영 · `n_senders_to_receiver` |
 
+[초안] 은행 시야(INTERFACE §7)에서는 ③ · ⑤가 타행 구간에서 끊길 수 있다. 관측 범위 때문에 확인할 수 없으면 `met: false`가 아니라 `met: null`(판단 불가)로 두고 이유를 `unknowns`에 적는다(이성진 · 이재혁 12/11 제안, 합의 전). ① · ② · ④는 보내는 계좌 자신의 거래라 정의 그대로 계산한다.
+
 공통: 같은 분 안의 순서를 알 수 없으므로 **같은 분 거래는 제외**한다(BE #26 반영: ③ 연쇄 · ④ 이력 · CaseFacts 집계도 같음). 경계 조건(같은 분 제외 · ② USD · ④ 3건 미만 `null`)은 **확정 D-D3**(이성진 · 이재혁 동의, 12/10). 기준별 판단 불가(`null`) 건수는 BE `docs/운영기록.md`에 있다(9/7 샘플: ④만 18,619 / 29,342건, 하루치 샘플이라 이력이 0시부터인 탓). 같은 분에 몰아 보낸 분할 송금은 덜 잡히는 한계가 있다. 계좌 구분은 `은행:계좌` ID.
+
+## 7. 은행 시야 · 연구 결과 연동 [추천안 D-F6 · D-I10 — 12/11 방향 수정 초안, 합의 전]
+
+> 기존 계약(§1~§6, BE API)은 바꾸지 않는다. 아래는 **깨지 않는 확장** 초안이며, 스키마 파일(`schemas/`)은 합의 뒤에 고친다.
+
+### 7-1. 시연 은행 고정 빌드 (BE, 이성진 12/11 방식 1)
+
+- 시연 은행 b 하나를 정하고, 서빙 빌드 단계에서 b가 관여한 거래만 남긴다. 그러면 관련 거래 · 심사 기준 · CaseFacts · 마감(허브 · 묶음) 계산이 모두 b의 시야가 된다(영향 위치: BE `api.py:57`, `build.py:48 · 82`, `case_facts.py:49-50`, `close.py:31-32`, `related.py` — 12/11 BE main 확인).
+- 거래마다 보낸 은행 시야로 바꾸는 방식(방식 2, 1~2일 추정)과 전 은행 동적 전환은 하지 않는다.
+- 점수 파일 형식(§1)은 그대로다. 은행 시야 모델의 점수 파일을 같은 형식으로 받는다. `rank_in_day`는 **은행 b의 평가 거래 안에서의 순위**로 AI가 만든다.
+- 상위 K 기본값은 은행 시야 K 합의(EXPERIMENT §9-4)를 따른다. 합의 전에는 기존 K=500을 쓰되 은행 하루 거래 수와 비교해 표시한다.
+
+### 7-2. 시야 표시 칸 (CaseFacts · 응답 확장 후보)
+
+| 칸 | 값 | 뜻 |
+|---|---|---|
+| `view_bank` | 은행 ID 정수(예 `70`) 또는 `null`(전체 시야) | 이 응답이 어느 은행의 관측 범위로 계산됐나 |
+| `scenario` | `A` · `B` · `C` | 연구 화면에서만. 담당자 화면은 항상 `A` |
+| `observation_scope` | `bank_involved` · `bank_plus_shared_stats` · `all_banks` | 관측 정보 범위 |
+| `model_run_id` · `data_version` · `as_of` | 기존 정의 | 기존과 같음 |
+
+- C 정보(전체 그래프 · 타행 원거래)는 연구 비교 화면에서만 쓰고, 담당자 화면 · CaseFacts · RAG 입력에 넣지 않는다.
+- B 정보는 통계 값만 보여 주고 그 통계를 만든 타행 원거래는 보여 주지 않는다.
+- `unknowns` 예시(초안): "상대 계좌의 다른 은행 거래는 이 은행에서 확인할 수 없음". 추가 확인 문구는 이재혁 지식베이스 조항으로만 근거를 단다.
+
+### 7-3. 연구 결과 파일 (AI → BE · FE, 사전 계산 정적 파일)
+
+기존 `tx_id, score` 점수 형식은 그대로 두고, 대시보드 연구 화면용 집계를 아래 최소 필드로 낸다(JSON 또는 CSV). 동적 재학습 API는 만들지 않는다.
+
+```text
+metrics:          bank_id, scenario, model_id, day, k, n_candidates, n_positives,
+                  n_reviewed, n_tp, n_fp, ap, recall_at_k, precision_at_k,
+                  n_observable_patterns, n_detected_patterns
+case_comparison:  bank_id, tx_id, day, scenario, model_id, rank, score, in_top_k,
+                  as_of, observation_scope
+manifest:         data_version, split_version, model_version, feature_set, seed,
+                  training_scope, evaluation_scope, status
+```
+
+- `status`: `preliminary`(예비) · `final`(확정) · `not_run`(미실행). 화면은 미실행 조합을 N/A로 표시하고 가짜 수치로 채우지 않는다.
+- 모델끼리 점수 척도가 다를 수 있으므로 사례 비교는 같은 K에서의 순위 · 포함 여부로 설명한다.
+- `n_positives` · `n_tp` · 패턴 수는 정답 라벨에서 나온 **연구 화면 전용 집계**다. 거래 단위 라벨 · 패턴 ID는 이 파일에도 넣지 않는다(§1 금지 열 유지).
