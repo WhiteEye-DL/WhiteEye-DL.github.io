@@ -1,6 +1,6 @@
 # INTERFACE_SPEC — 통합 연동 명세 (v0.4 로컬 초안 · 팀 합의 전)
 
-> 12/11 방향 수정 초안: §6 은행 시야 판단 불가 처리, §7 은행 시야 · 연구 결과 연동 추가. §0~§5 계약은 그대로다.
+> 12/11 방향 수정 초안(v0.6, #05 PM 답변 반영): §6 은행 시야 판단 불가 처리, §7 070 고정 은행 시야 · 연구 결과 연동 추가. §0~§5 계약은 그대로다.
 
 > **BE API 계약 v2.1**(`WhiteEye-DL_BE/docs/API.md`, 이성진)이 기준이다. 이 문서는 그것을 바꾸지 않고, RAG · 보고 단계를 **깨지 않는 확장**으로만 더한다.
 > 기계가 읽는 정의: [`schemas/`](schemas/) (JSON Schema 2020-12), 예시: [`examples/`](examples/).
@@ -121,32 +121,34 @@
 
 > 기존 계약(§1~§6, BE API)은 바꾸지 않는다. 아래는 **깨지 않는 확장** 초안이며, 스키마 파일(`schemas/`)은 합의 뒤에 고친다.
 
-### 7-1. 시연 은행 고정 빌드 (BE, 이성진 12/11 방식 1)
+### 7-1. 070 고정 은행 빌드 (BE, 이성진 12/11 방식 1)
 
-- 시연 은행 b 하나를 정하고, 서빙 빌드 단계에서 b가 관여한 거래만 남긴다. 그러면 관련 거래 · 심사 기준 · CaseFacts · 마감(허브 · 묶음) 계산이 모두 b의 시야가 된다(영향 위치: BE `api.py:57`, `build.py:48 · 82`, `case_facts.py:49-50`, `close.py:31-32`, `related.py` — 12/11 BE main 확인).
-- 거래마다 보낸 은행 시야로 바꾸는 방식(방식 2, 1~2일 추정)과 전 은행 동적 전환은 하지 않는다.
-- 점수 파일 형식(§1)은 그대로다. 은행 시야 모델의 점수 파일을 같은 형식으로 받는다. `rank_in_day`는 **은행 b의 평가 거래 안에서의 순위**로 AI가 만든다.
+- 시연 은행을 070으로 고정하고, 서빙 빌드 단계에서 070이 관여한 거래만 남긴다(은행 필터는 원본 은행 문자열 기준, DATA_SPEC §9-6). 그러면 관련 거래 · 심사 기준 · CaseFacts · 일별 마감 · 묶음(허브) 계산이 모두 070의 시야가 된다(영향 위치: BE `api.py:57`, `build.py:48 · 82`, `case_facts.py:49-50`, `close.py:31-32`, `related.py` — 12/11 BE main 확인).
+- 거래마다 보낸 은행 시야로 바꾸는 방식(방식 2)과 전 은행 동적 전환은 하지 않는다(070 고정 은행 방식으로 대체, 이재혁 12/11 17:31 확인).
+- 점수 파일 형식(§1)은 그대로다. 은행 시야 모델의 점수 파일을 같은 형식으로 받는다. `rank_in_day`는 **070 평가 후보 안에서의 순위**로 AI가 만든다. 최종 모델은 EXPERIMENT §9-5 채택 규칙으로 정한 모델이다(E6).
 - 상위 K 기본값은 은행 시야 K 합의(EXPERIMENT §9-4)를 따른다. 합의 전에는 기존 K=500을 쓰되 은행 하루 거래 수와 비교해 표시한다.
 
 ### 7-2. 시야 표시 칸 (CaseFacts · 응답 확장 후보)
 
 | 칸 | 값 | 뜻 |
 |---|---|---|
-| `view_bank` | 은행 ID 정수(예 `70`) 또는 `null`(전체 시야) | 이 응답이 어느 은행의 관측 범위로 계산됐나 |
-| `scenario` | `A` · `B` · `C` | 연구 화면에서만. 담당자 화면은 항상 `A` |
+| `view_bank` | 원본 은행 문자열(예 `"070"`) 또는 `null`(전체 시야) | 이 응답이 어느 은행의 관측 범위로 계산됐나. 형식은 DATA_SPEC §9-6 결정에 따름 |
+| `scenario` | `A` · `B1` · `C-ref` | 연구 결과 화면에서만. 담당자 화면은 항상 `A` |
 | `observation_scope` | `bank_involved` · `bank_plus_shared_stats` · `all_banks` | 관측 정보 범위 |
 | `model_run_id` · `data_version` · `as_of` | 기존 정의 | 기존과 같음 |
 
 - C 정보(전체 그래프 · 타행 원거래)는 연구 비교 화면에서만 쓰고, 담당자 화면 · CaseFacts · RAG 입력에 넣지 않는다.
-- B 정보는 통계 값만 보여 주고 그 통계를 만든 타행 원거래는 보여 주지 않는다.
+- B1 정보는 통계 값만 보여 주고 그 통계를 만든 타행 원거래는 보여 주지 않는다. B1 · C-ref 결과가 없으면 해당 화면을 만들지 않는다.
+- 기존 RAG 예시 · 평가는 전체 시야 CaseFacts로 만들었다. 통합 시연은 070 시야 CaseFacts를 쓰고, 기존 KB · 검색 평가 · 생성 평가 · 검증기는 그대로 재활용한다.
+- 화면에서 AI 의견(점수 · 규칙 계산 · RAG 초안)과 담당자 판단(의견 기록)을 구분해 표시한다.
 - `unknowns` 예시(초안): "상대 계좌의 다른 은행 거래는 이 은행에서 확인할 수 없음". 추가 확인 문구는 이재혁 지식베이스 조항으로만 근거를 단다.
 
 ### 7-3. 연구 결과 파일 (AI → BE · FE, 사전 계산 정적 파일)
 
-기존 `tx_id, score` 점수 형식은 그대로 두고, 대시보드 연구 화면용 집계를 아래 최소 필드로 낸다(JSON 또는 CSV). 동적 재학습 API는 만들지 않는다.
+기존 `tx_id, score` 점수 형식은 그대로 두고, 대시보드 연구 화면용 집계를 아래 최소 필드로 낸다(JSON 또는 CSV). 동적 재학습 API는 만들지 않는다. **확보된 결과만** 싣는다. 필수(070 A 모델 비교)가 기본이고, B1 · C-ref는 결과가 생기면 같은 형식으로 행만 더한다.
 
 ```text
-metrics:          bank_id, scenario, model_id, day, k, n_candidates, n_positives,
+metrics:          bank_id, scenario, model_id, day, k, k_ratio, n_candidates, n_positives,
                   n_reviewed, n_tp, n_fp, ap, recall_at_k, precision_at_k,
                   n_observable_patterns, n_detected_patterns
 case_comparison:  bank_id, tx_id, day, scenario, model_id, rank, score, in_top_k,
@@ -155,6 +157,8 @@ manifest:         data_version, split_version, model_version, feature_set, seed,
                   training_scope, evaluation_scope, status
 ```
 
-- `status`: `preliminary`(예비) · `final`(확정) · `not_run`(미실행). 화면은 미실행 조합을 N/A로 표시하고 가짜 수치로 채우지 않는다.
+- `status`: `preliminary`(예비) · `final`(확정) · `not_run`(미실행) · `reference`(조건이 달라 참고만, C-ref용). 화면은 미실행 조합을 N/A로 표시하고 가짜 수치로 채우지 않는다.
+- `k_ratio` = K ÷ 그날 후보 거래 수. 조사량의 절대값과 비율을 함께 보여 준다.
+- 패턴 수(`n_observable_patterns` · `n_detected_patterns`)는 그 은행 평가 후보에 들어온 패턴만 센다. 070은 0 → 발견률 N/A.
 - 모델끼리 점수 척도가 다를 수 있으므로 사례 비교는 같은 K에서의 순위 · 포함 여부로 설명한다.
 - `n_positives` · `n_tp` · 패턴 수는 정답 라벨에서 나온 **연구 화면 전용 집계**다. 거래 단위 라벨 · 패턴 ID는 이 파일에도 넣지 않는다(§1 금지 열 유지).
