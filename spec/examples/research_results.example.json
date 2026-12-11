@@ -1,0 +1,61 @@
+{
+  "manifest": {
+    "run_id": "cref-070-d03-20261211",
+    "bank_id": "070",
+    "scenario": "C-ref",
+    "model_id": "D03-LightGBM-relhist",
+    "data_version": "HI-Small-892825fe-bdbf752d",
+    "split_version": "common_v1",
+    "model_version": "seed43",
+    "feature_set": "relhist",
+    "seeds": [
+      43
+    ],
+    "training_scope": "기존 전체 시야(C-ref, 신규 학습 아님)",
+    "evaluation_scope": "070 관여 9/7~8",
+    "candidate_count": 99452,
+    "status": "reference",
+    "created_at": "2026-12-11T22:00:00+09:00",
+    "notes": "형식 예시. 수치는 실제 결과가 아님"
+  },
+  "metrics": [
+    {
+      "bank_id": "070",
+      "scenario": "A",
+      "model_id": "E1-LightGBM",
+      "day": "2022-09-07",
+      "k": 500,
+      "k_ratio": null,
+      "n_candidates": 49726,
+      "n_positives": null,
+      "n_reviewed": null,
+      "n_tp": null,
+      "n_fp": null,
+      "ap": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "n_observable_patterns": null,
+      "n_detected_patterns": null,
+      "status": "not_run",
+      "run_id": "a-070-e1-pending"
+    }
+  ],
+  "case_comparison": [
+    {
+      "bank_id": "070",
+      "tx_id": 0,
+      "day": "2022-09-07",
+      "scenario": "A",
+      "model_id": "E1-LightGBM",
+      "rank_in_bank": null,
+      "rank_global": null,
+      "score": null,
+      "in_top_k": null,
+      "k": 500,
+      "as_of": "2022-09-07T23:59",
+      "observation_scope": "bank_involved",
+      "status": "not_run",
+      "run_id": "a-070-e1-pending"
+    }
+  ]
+}

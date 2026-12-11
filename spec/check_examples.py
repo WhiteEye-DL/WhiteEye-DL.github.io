@@ -10,6 +10,8 @@ V = lambda n: Draft202012Validator(S[n], registry=reg)
 ok = lambda n, d: not list(V(n).iter_errors(d))
 cf = json.loads((H / "examples/case_facts.example.json").read_text("utf-8"))
 op = json.loads((H / "examples/review_opinion.example.json").read_text("utf-8"))
+rr = json.loads((H / "examples/research_results.example.json").read_text("utf-8"))
+m0, c0 = rr["metrics"][0], rr["case_comparison"][0]
 checks = {
     "CaseFacts 예시 통과": ok("case_facts.schema.json", cf),
     "심사 의견 예시 통과": ok("review_opinion.schema.json", op),
@@ -22,6 +24,14 @@ checks = {
     "잘못된 값 주소 금지": not ok("review_opinion.schema.json", {**op, "facts": [{"text": "x", "refs": ["amount"]}]}),
     "case_id 는 자리 채움 없음": not ok("case_facts.schema.json", {**cf, "case_id": "C-20220907-000100"}),
     "계좌 ID 는 은행:계좌": not ok("transaction.schema.json", {**cf["target"], "sender": "8000A1"}),
+    "연구 결과 manifest 예시 통과": ok("research_manifest.schema.json", rr["manifest"]),
+    "연구 결과 metrics 예시 통과": all(ok("research_metrics.schema.json", r) for r in rr["metrics"]),
+    "연구 결과 case_comparison 예시 통과": all(ok("research_case_comparison.schema.json", r) for r in rr["case_comparison"]),
+    "은행 ID 는 원본 문자열(정수 금지)": not ok("research_metrics.schema.json", {**m0, "bank_id": 70}),
+    "시나리오 값 제한(C 대신 C-ref)": not ok("research_metrics.schema.json", {**m0, "scenario": "C"}),
+    "status 값 제한": not ok("research_manifest.schema.json", {**rr["manifest"], "status": "done"}),
+    "사례 비교에 정답 라벨 금지": not ok("research_case_comparison.schema.json", {**c0, "is_laundering": 1}),
+    "사례 비교에 패턴 ID 금지": not ok("research_case_comparison.schema.json", {**c0, "pattern_id": 3}),
 }
 for k, v in checks.items():
     print(("OK  " if v else "FAIL"), k)
