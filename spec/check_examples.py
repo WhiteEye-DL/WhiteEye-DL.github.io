@@ -14,6 +14,8 @@ rr = json.loads((H / "examples/research_results.example.json").read_text("utf-8"
 m0, c0 = rr["metrics"][0], rr["case_comparison"][0]
 checks = {
     "CaseFacts 예시 통과": ok("case_facts.schema.json", cf),
+    "CaseFacts 관측 은행(view_bank) 허용": ok("case_facts.schema.json", {**cf, "view_bank": "070"}) and ok("case_facts.schema.json", {**cf, "view_bank": None}),
+    "view_bank 정수 금지": not ok("case_facts.schema.json", {**cf, "view_bank": 70}),
     "심사 의견 예시 통과": ok("review_opinion.schema.json", op),
     "CaseFacts 에 정답 라벨 금지": not ok("case_facts.schema.json", {**cf, "is_laundering": 1}),
     "AI 권고에 담당자 결정 값(exclude) 금지": not ok("review_opinion.schema.json", {**op, "ai_recommendation": "exclude"}),
