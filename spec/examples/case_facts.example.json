@@ -1,0 +1,121 @@
+{
+  "case_id": "C-20220907-100",
+  "as_of": "2022-09-08T00:00:00",
+  "tx_time": "2022-09-07T13:05:00",
+  "target": {
+    "tx_id": "100",
+    "timestamp": "2022-09-07T13:05:00",
+    "sender": "11:8000A1",
+    "receiver": "22:8000B2",
+    "amount_paid": 12500.0,
+    "payment_currency": "US Dollar",
+    "amount_received": 12500.0,
+    "receiving_currency": "US Dollar",
+    "payment_format": "ACH",
+    "amount_usd": 12500.0
+  },
+  "score": 3.21,
+  "rank_in_day": 7,
+  "model_run_id": "lgbm-relhist-common_v1-s42",
+  "criteria": [
+    {
+      "id": 1,
+      "met": true,
+      "values": {
+        "n_receivers": 4
+      },
+      "evidence_tx_ids": [
+        "101",
+        "102",
+        "103"
+      ]
+    },
+    {
+      "id": 2,
+      "met": true,
+      "values": {
+        "recv_usd_24h": 11500.0,
+        "amount_usd": 12500.0,
+        "recv_ratio": 0.92
+      },
+      "evidence_tx_ids": [
+        "90"
+      ]
+    },
+    {
+      "id": 3,
+      "met": false,
+      "values": {
+        "chain_depth": 1
+      },
+      "evidence_tx_ids": []
+    },
+    {
+      "id": 4,
+      "met": null,
+      "values": {
+        "n_prior_sends": 1,
+        "prior_median_usd": 3100.0,
+        "usd_to_median_ratio": 4.03
+      },
+      "evidence_tx_ids": []
+    },
+    {
+      "id": 5,
+      "met": false,
+      "values": {
+        "n_senders_to_receiver": 1
+      },
+      "evidence_tx_ids": []
+    }
+  ],
+  "related": [
+    {
+      "tx": {
+        "tx_id": "90",
+        "timestamp": "2022-09-07T09:40:00",
+        "sender": "33:8000Z9",
+        "receiver": "11:8000A1",
+        "amount_paid": 11500.0,
+        "payment_currency": "US Dollar",
+        "amount_received": 11500.0,
+        "receiving_currency": "US Dollar",
+        "payment_format": "ACH",
+        "amount_usd": 11500.0
+      },
+      "hop": 1,
+      "direction": "in",
+      "method": "simple_direct",
+      "relation": "보낸 계좌가 3시간 25분 전 받은 돈",
+      "after_target": false
+    },
+    {
+      "tx": {
+        "tx_id": "101",
+        "timestamp": "2022-09-07T13:20:00",
+        "sender": "11:8000A1",
+        "receiver": "44:8000C3",
+        "amount_paid": 3100.0,
+        "payment_currency": "US Dollar",
+        "amount_received": 3100.0,
+        "receiving_currency": "US Dollar",
+        "payment_format": "ACH",
+        "amount_usd": 3100.0
+      },
+      "hop": 1,
+      "direction": "out",
+      "method": "simple_direct",
+      "relation": "보낸 계좌가 15분 뒤 다른 곳으로 보냄",
+      "after_target": true
+    }
+  ],
+  "aggregates": {
+    "sender_out_24h_usd_sum": 21600.0,
+    "sender_in_24h_usd_sum": 11500.0
+  },
+  "unknowns": [
+    "④ 금액 급증: 2022-09-01 이후 이전 송금이 1건뿐이라 판단할 수 없음(3건 이상 필요)",
+    "고객 정보 · 거래 목적은 데이터에 없음"
+  ],
+  "criteria_version": "be-v3-c1to5"
+}

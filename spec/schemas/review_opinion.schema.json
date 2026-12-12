@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whiteeye-dl.github.io/spec/schemas/review_opinion.schema.json",
+  "title": "RAG 심사 의견(검증기 입력)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "facts",
+    "inferences",
+    "criteria",
+    "citations",
+    "missing_info",
+    "additional_checks",
+    "ai_recommendation",
+    "generator"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^C-[0-9]{8}-(0|[1-9][0-9]*)$",
+      "description": "C-YYYYMMDD-{tx_id}, tx_id 자리 채움 없음(D-I9)"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "refs"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(tx:[0-9]+\\.[a-z_]+|agg:[a-z0-9_]+|crit:[1-9]\\.[a-z0-9_]+)$"
+            }
+          }
+        }
+      }
+    },
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "basis_refs"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "basis_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(tx:[0-9]+\\.[a-z_]+|agg:[a-z0-9_]+|crit:[1-9]\\.[a-z0-9_]+)$"
+            }
+          },
+          "citation_idx": {
+            "type": "array",
+            "description": "(선택, D-I8) 이 추론 문장이 기대는 citations 배열의 번호(0부터). 없어도 유효",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "text": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(tx:[0-9]+\\.[a-z_]+|agg:[a-z0-9_]+|crit:[1-9]\\.[a-z0-9_]+)$"
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doc_id",
+          "purpose"
+        ],
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "description": "국내 법령 = 지식베이스 조각 ID(laws.jsonl, 예: FTRA_Rep-제3조-1). 해외 참고 자료 = 등록 ID(예: FFIEC_APPX_F)",
+            "pattern": "^((FTRA_Act|FTRA_Enf|FTRA_Rep|AML_CFT)-제[0-9]+조(의[0-9]+)?-[0-9]+|[A-Z][A-Z0-9_]+)$"
+          },
+          "article": {
+            "type": "string",
+            "description": "선택. 쓰면 조각의 조와 같아야 함(항 · 호를 붙이는 것은 허용)"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string",
+            "description": "선택. 조각 원문의 연속 구간(공백 차이만 허용). 해외 자료는 금지"
+          }
+        }
+      }
+    },
+    "missing_info": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "additional_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_recommendation": {
+      "description": "AI 권고. 담당자 결정(BE reviews.opinion)이 아님",
+      "enum": [
+        "recommend_priority_review",
+        "recommend_investigation"
+      ]
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "mode",
+        "model",
+        "prompt_version",
+        "kb_version"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "subagent",
+            "api",
+            "mock",
+            "template"
+          ],
+          "description": "subagent=Claude Code 하위 에이전트 개발 시험(저장본) · api=서비스용 저비용 모델 · mock=고정 응답 · template=CaseFacts 템플릿"
+        },
+        "model": {
+          "type": "string",
+          "description": "실제 생성에 쓴 모델 ID. mock · template은 \"none\""
+        },
+        "runtime": {
+          "type": "string",
+          "description": "실행 환경(예: Claude Code 버전 · 하위 에이전트 · 실행 일시)"
+        },
+        "prompt_version": {
+          "type": "string"
+        },
+        "kb_version": {
+          "type": "string"
+        }
+      },
+      "description": "생성 출처 기록. mode=subagent 결과는 개발 시험용이며 서비스 LLM 성능으로 주장하지 않는다(D-F2)"
+    }
+  }
+}

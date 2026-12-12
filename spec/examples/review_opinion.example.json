@@ -1,0 +1,73 @@
+{
+  "case_id": "C-20220907-100",
+  "facts": [
+    {
+      "text": "TX100은 2022-09-07 13:05에 11:8000A1 계좌에서 22:8000B2 계좌로 12,500달러를 보낸 거래입니다.",
+      "refs": [
+        "tx:100.timestamp",
+        "tx:100.sender",
+        "tx:100.receiver",
+        "tx:100.amount_paid"
+      ]
+    },
+    {
+      "text": "같은 계좌는 직전 24시간 동안 11,500달러를 받았고 21,600달러를 보냈습니다.",
+      "refs": [
+        "agg:sender_in_24h_usd_sum",
+        "agg:sender_out_24h_usd_sum"
+      ]
+    }
+  ],
+  "inferences": [
+    {
+      "text": "받은 돈을 짧은 시간 안에 여러 곳으로 나눠 보낸 흐름으로 보여 추가 확인이 필요합니다.",
+      "basis_refs": [
+        "crit:1.n_receivers",
+        "crit:2.recv_ratio"
+      ],
+      "citation_idx": [
+        0
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": 1,
+      "text": "24시간 안에 서로 다른 4곳으로 보냈습니다.",
+      "refs": [
+        "crit:1.n_receivers"
+      ]
+    },
+    {
+      "id": 2,
+      "text": "받은 금액이 이번 송금액의 92%입니다.",
+      "refs": [
+        "crit:2.recv_ratio"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "doc_id": "FTRA_Act-제4조-1",
+      "article": "제4조 제1항",
+      "purpose": "의심거래 보고 절차"
+    },
+    {
+      "doc_id": "FFIEC_APPX_F",
+      "purpose": "해외 참고 징후(법적 근거 아님)"
+    }
+  ],
+  "missing_info": [
+    "거래 목적 · 고객 직업 정보 없음"
+  ],
+  "additional_checks": [
+    "받는 계좌의 이후 거래를 확인하세요."
+  ],
+  "ai_recommendation": "recommend_investigation",
+  "generator": {
+    "mode": "mock",
+    "model": "none",
+    "prompt_version": "p0",
+    "kb_version": "kb0"
+  }
+}
