@@ -10,4 +10,4 @@
 | `service` | 풀스택 · 운영 |
 | `fe` | 프론트엔드 · 심사 UX |
 
-[모니터링 시안](https://whiteeye-six.vercel.app/)은 예시 데이터로 거래 흐름과 검토 화면을 보여 줍니다. [초기 데모](https://whiteeye-dl.github.io/demo/)에서도 예시 거래로 화면을 둘러볼 수 있어요.
+[화면 시안](https://whiteeye-six.vercel.app/)은 예시 데이터로 거래 흐름과 검토 화면을 보여 줍니다. [초기 데모](https://whiteeye-dl.github.io/demo/)에서도 예시 거래로 화면을 둘러볼 수 있어요.
