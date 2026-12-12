@@ -2,7 +2,7 @@
 
 > 12/11 방향 확정(spec v0.6): §6 은행 시야 판단 불가 처리, §7 070 고정 은행 시야 · 연구 결과 연동 추가. §0~§5 계약은 그대로다.
 
-> **BE API 계약 v2.1**(`WhiteEye-DL_BE/docs/API.md`, 이성진)이 기준이다. 이 문서는 그것을 바꾸지 않고, RAG · 보고 단계를 **깨지 않는 확장**으로만 더한다.
+> **BE API 계약**(`WhiteEye-DL_BE/docs/API.md`, 이성진)이 기준이다. 12/12 현재 BE main은 v3.2이고, 070 은행 시야 빌드가 든 v3.3은 BE #30에서 리뷰 중이다. 버전 번호와 변경 이력은 API.md를 따른다. 이 문서는 그것을 바꾸지 않고, RAG · 보고 단계를 **깨지 않는 확장**으로만 더한다.
 > 기계가 읽는 정의: [`schemas/`](schemas/) (JSON Schema 2020-12), 예시: [`examples/`](examples/).
 
 ## 0. 시각 네 가지 [추천안 D-I2]
@@ -16,7 +16,7 @@
 
 - 관련 거래에는 `tx_time` 이후 · `visible_until` 이전 거래가 있을 수 있다(사후 자금 이동 확인용). 이런 거래는 `after_target: true`로 표시하고, **심사 기준 해당 근거로 쓰지 않는다.**
 
-## 1. AI 모델 → BE (API v2.1 §4 그대로) [확정 — BE 구현]
+## 1. AI 모델 → BE (API.md §4 그대로) [확정 — BE 구현]
 
 | 파일 | 열 |
 |---|---|
@@ -28,10 +28,10 @@
 
 - `model_run_id` 규칙 [추천안]: `<모델>-<특성>-<프로필>-s<시드>` 예: `lgbm-relhist-common_v1-s42`.
 - 서비스용 점수 날짜: 재생 대상일(9/7~10). 점수 파일에 `true_label` · `split` · `pattern_id` · `group_id` 금지.
-- BE 문서 기준(`docs/API.md` v2.1, PR #13 검토 중): `related[].row.rank`는 항상 `null`, mock에서 `cluster_id`는 `null`, `GET /metrics`는 Task 6d 예정(아직 구현 안 됨).
+- BE 문서 기준(`docs/API.md`, 이 항목은 v2.1 때 확인): `related[].row.rank`는 항상 `null`, mock에서 `cluster_id`는 `null`, `GET /metrics`는 Task 6d 예정(아직 구현 안 됨).
 - **조치 필요(양대천)**: AI 쪽 서비스 샘플(`service_sample_val0907`)은 v2.1 이전 열 이름(`score_raw`, `from_account` 등)이다 → 위 형식으로 다시 만든다.
 
-## 2. BE → RAG: CaseFacts [확정 D-I3 — 이성진 · 이재혁 동의, BE #22 병합 · 경계 조건은 BE #26 리뷰 중]
+## 2. BE → RAG: CaseFacts [확정 D-I3 — 이성진 · 이재혁 동의, BE #22 병합 · 경계 조건은 BE #26 병합]
 
 스키마: [`schemas/case_facts.schema.json`](schemas/case_facts.schema.json), 예시: [`examples/case_facts.example.json`](examples/case_facts.example.json)
 
@@ -86,8 +86,8 @@
 
 ## 5. BE → FE
 
-- **REST · WebSocket · Row · Snapshot · 오류 코드는 API.md v2.1 그대로.** FE mock: `WhiteEye-DL_BE/docs/mock/`.
-- 심사 기준 ⑤(D-D2)와 경계 조건(D-D3)은 BE #26(API v3.0, 리뷰 중)에서 반영했다. 경로는 그대로이고, CaseFacts · 보고서의 ② 값 키가 `recv_usd_24h` · `amount_usd`로 바뀌고 ⑤가 생기며 ④는 `met: null`일 수 있다(§2 표).
+- **REST · WebSocket · Row · Snapshot · 오류 코드는 API.md 그대로.** FE mock: `WhiteEye-DL_BE/docs/mock/`.
+- 심사 기준 ⑤(D-D2)와 경계 조건(D-D3)은 BE #26(API v3.0, 병합)에서 반영했다. 경로는 그대로이고, CaseFacts · 보고서의 ② 값 키가 `recv_usd_24h` · `amount_usd`로 바뀌고 ⑤가 생기며 ④는 `met: null`일 수 있다(§2 표).
 - **담당자 의견 저장 키 [추천안 D-I9]**: 날짜 + `tx_id` 하나로 쓴다. BE 의견 API(`POST /api/reviews`의 `tx_id`)가 기준이고, 사례 ID는 `case_id = C-YYYYMMDD-{tx_id}`(자리 채움 없음, 예 `C-20220907-100`). 상위 K 목록 밖 규칙 경보도 같은 거래 키로 저장한다(따로 `out:` 키를 만들지 않음). 그래야 흐름 화면의 「저장된 의견」 수에 목록 밖 경보도 잡힌다.
 - RAG · 보고 확장(제안, v2.2 후보 · 기존 경로 변경 없음):
 
@@ -105,12 +105,12 @@
 
 ## 6. 심사 기준 정의 (D-D, 팀 정의 · 법령 기준 아님)
 
-| 번호 | 이름 | 정의(`[tx_time − 24h, tx_time이 든 분의 시작)` 창, 이번 거래 포함 규칙) | BE 구현(#26, 리뷰 중) |
+| 번호 | 이름 | 정의(`[tx_time − 24h, tx_time이 든 분의 시작)` 창, 이번 거래 포함 규칙) | BE 구현(#26 병합) |
 |---|---|---|---|
-| ① | 분산 송금 | 보내는 계좌가 서로 다른 **3곳 이상**으로 송금(이번 거래 받는 계좌 포함) | 3곳 이상은 같음 · `n_receivers`. 명세는 자기 이체(보내는 = 받는 계좌)를 세지 않는데, **BE #26은 ① 받는 계좌 · ② 입금에 자기 이체를 셈 — 수정 요청(리뷰)** |
+| ① | 분산 송금 | 보내는 계좌가 서로 다른 **3곳 이상**으로 송금(이번 거래 받는 계좌 포함) | 3곳 이상은 같음 · `n_receivers`. 자기 이체(보내는 = 받는 계좌)는 ① · ② · ④ · ⑤에서 모두 세지 않는다(반영) |
 | ② | 입금 후 송금 | 보내는 계좌가 받은 금액 합 ≥ 이번 송금액의 **50%** | **USD 환산 후 비교**(반영) · `recv_usd_24h` · `amount_usd` · `recv_ratio` |
 | ③ | 연쇄 이동 | 시각이 앞서는 입금을 거꾸로 따라가 **3단계 이상** 이어져 보내는 계좌로 들어옴 | 같음. 근거 거래를 CaseFacts에 포함(§2) · `chain_depth` |
-| ④ | 금액 급증 | 이번 송금액 ≥ 이전 송금액 중앙값의 **5배** | 기간 제한 없음(9/1부터). **이전 송금 3건 미만이면 `null`(판단 불가)**(반영) · `n_prior_sends` · `prior_median_usd` · `usd_to_median_ratio`. **USD 환산으로 합의**(12/10 15:28 이재혁 · #04 스레드): ②와 같은 `amount_usd`를 쓰고, 환산이 안 되는 이전 송금은 이력에서 뺀 뒤 3건 기준을 적용, 이번 송금이 환산 안 되면 `null`. **BE #26은 아직 보낸 통화 금액(`amount_paid`)끼리 비교 — 반영 대기.** ④ 값 이름은 BE · FE가 필요한 범위만 정한다 |
+| ④ | 금액 급증 | 이번 송금액 ≥ 이전 송금액 중앙값의 **5배** | 기간 제한 없음(9/1부터). **이전 송금 3건 미만이면 `null`(판단 불가)**(반영) · `n_prior_sends` · `prior_median_usd` · `usd_to_median_ratio`. **USD 환산으로 합의**(12/10 15:28 이재혁 · #04 스레드): ②와 같은 `amount_usd`를 쓰고, 환산이 안 되는 이전 송금은 이력에서 뺀 뒤 3건 기준을 적용, 이번 송금이 환산 안 되면 `null`. (반영) |
 | ⑤ | 여러 계좌에서 모임 | 받는 계좌로 서로 다른 **3곳 이상**이 송금(이번 거래 보내는 계좌 포함) | 정의 확정(D-D2). 반영 · `n_senders_to_receiver` |
 
 [확정 D-F6] 은행 시야(INTERFACE §7)에서는 ③ · ⑤가 타행 구간에서 끊길 수 있다. 관측 범위 때문에 확인할 수 없으면 `met: false`가 아니라 `met: null`(판단 불가)로 두고 이유를 `unknowns`에 적는다(이성진 · 이재혁 12/11 제안, 12/11 확정). 판정은 세 가지다: 관측된 근거로 조건 충족 → `true`, 충분한 정보가 있고 미충족 → `false`, 타행 정보 부족으로 판정 불가 → `null`. ① · ② · ④는 보내는 계좌 자신의 거래라 정의 그대로 계산한다.

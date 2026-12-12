@@ -30,7 +30,7 @@
     "case_id": {
       "type": "string",
       "pattern": "^C-[0-9]{8}-(0|[1-9][0-9]*)$",
-      "description": "C-YYYYMMDD-{tx_id}, tx_id 자리 채움 없음(D-I9)"
+      "description": "C-YYYYMMDD-{tx_id}, tx_id 자리 채움 없음. BE API 구현과 같은 형식"
     },
     "as_of": {
       "type": "string",
