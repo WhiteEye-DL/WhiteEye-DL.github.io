@@ -19,7 +19,7 @@
     "case_id": {
       "type": "string",
       "pattern": "^C-[0-9]{8}-(0|[1-9][0-9]*)$",
-      "description": "C-YYYYMMDD-{tx_id}, tx_id 자리 채움 없음(D-I9)"
+      "description": "C-YYYYMMDD-{tx_id}, tx_id 자리 채움 없음. BE API 구현과 같은 형식"
     },
     "facts": {
       "type": "array",
@@ -172,8 +172,11 @@
           "description": "subagent=Claude Code 하위 에이전트 개발 시험(저장본) · api=서비스용 저비용 모델 · mock=고정 응답 · template=CaseFacts 템플릿"
         },
         "model": {
-          "type": "string",
-          "description": "실제 생성에 쓴 모델 ID. mock · template은 \"none\""
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "실제 생성에 쓴 모델 ID. 모델을 쓰지 않은 mock · template은 null"
         },
         "runtime": {
           "type": "string",
@@ -183,10 +186,37 @@
           "type": "string"
         },
         "kb_version": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "검색에 쓴 법령 조각 버전. 법령을 검색하지 않은 mock · template은 null"
         }
       },
-      "description": "생성 출처 기록. mode=subagent 결과는 개발 시험용이며 서비스 LLM 성능으로 주장하지 않는다(D-F2)"
+      "description": "생성 출처 기록. mode=subagent 결과는 개발 시험용이며 서비스 LLM 성능으로 주장하지 않는다(D-F2)",
+      "if": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "subagent",
+              "api"
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "kb_version": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }
