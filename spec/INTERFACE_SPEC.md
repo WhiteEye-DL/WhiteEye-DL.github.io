@@ -135,7 +135,7 @@
 | 칸 | 값 | 뜻 |
 |---|---|---|
 | `view_bank` | 원본 은행 문자열(예 `"070"`) 또는 `null`(전체 시야) | 이 응답이 어느 은행의 관측 범위로 계산됐나(DATA_SPEC §9-6) |
-| `scenario` | `A` · `B1` · `C-ref` | 연구 결과 화면에서만. 담당자 화면은 항상 `A` |
+| `scenario` | `A` · `B1` · `C-ref` · `pooled` | 연구 결과 화면에서만. 담당자 화면은 항상 `A`. `pooled` = 전체 은행 통합 학습 · 은행 시야 평가(메인 실험, v0.6.2) |
 | `observation_scope` | `bank_involved` · `bank_plus_shared_stats` · `all_banks` | 관측 정보 범위 |
 | `model_run_id` · `data_version` · `as_of` | 기존 정의 | 기존과 같음 |
 
@@ -161,6 +161,7 @@ manifest:         run_id, bank_id, scenario, model_id, data_version, split_versi
 ```
 
 - `status`: `preliminary`(예비) · `final`(확정) · `not_run`(미실행) · `reference`(조건이 달라 참고만, C-ref용). 화면은 미실행 조합을 N/A로 표시하고 가짜 수치로 채우지 않는다.
+- `scenario = pooled`: 학습은 전체 은행 통합(연구 가정), 점수 · 순위 · 정답 대조는 그 은행이 보내거나 받은 거래만(`observation_scope = bank_involved`). 메인 실험(001 등)이 여기에 해당한다. `day`는 검증 9/7 · 9/8과 평가 9/9~18을 받는다(v0.6.2).
 - `k_ratio` = K ÷ 그날 후보 거래 수. 조사량의 절대값과 비율을 함께 보여 준다.
 - 패턴 수(`n_observable_patterns` · `n_detected_patterns`)는 그 은행 평가 후보에 들어온 패턴만 센다. 070은 0 → 발견률 N/A.
 - 모델끼리 점수 척도가 다를 수 있으므로 사례 비교는 같은 K에서의 순위 · 포함 여부로 설명한다.
